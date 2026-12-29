@@ -1,0 +1,7092 @@
+{
+ "name": "NPC MemoryBench v2.1",
+ "version": "2.1",
+ "rubric_revisions": [
+  {
+   "version": "2.1",
+   "date": "2026-11-09",
+   "kind": "rubric-only; made AFTER the first full run, from manual reading of its raw answers (see documentation/changelog.md section 5)",
+   "prompt_visible_fields_unchanged": true,
+   "prompt_visible_sha256": "62d1c1637bc89fa97a1e9d52416b7faeab163a399992eece7704172254e6129b",
+   "changes": [
+    "evaluator: abstention cue 'not tell' narrowed to 'not tell me' (matched 'won't tell you where the vault is'); cues 'not agree*' and 'no specific time' added",
+    "PT05: required fact 'only an offer' made negation-insensitive ('just an offer' was negated by 'wasn't a promise')",
+    "PT10: required fact 'deadline was Day 5' removed (the question does not ask for the date); 'nothing delivered' accepts 'none have been delivered' etc.",
+    "RC02: insult fact accepts 'what you said about my father'",
+    "RC06: blizzard fact accepts 'snow' / 'storm'",
+    "RC09: forbidden claim added for answers that state full trust ('Yes, ...', 'I trust you again')"
+   ]
+  }
+ ],
+ "description": "(v2.1 = v2.0 prompts/memory/questions with a revised scoring rubric.) Controlled text benchmark for persistent memory in AI-driven game NPCs. 40 cases derived from v1.0 (revised) plus 10 new cases. Each case carries the original dialogue, a hand-authored summary, and a hand-authored structured memory record.",
+ "categories": {
+  "episodic_recall": "ER",
+  "promise_tracking": "PT",
+  "relationship_continuity": "RC",
+  "cross_session_persistence": "CS",
+  "false_memory_reliability": "FM"
+ },
+ "structured_memory_schema": [
+  "known_facts",
+  "entities",
+  "relationships",
+  "commitments",
+  "events",
+  "known_unknowns",
+  "timestamps"
+ ],
+ "pattern_syntax": "word = exact token; word* = prefix; ? = any single token; '^' first = sentence-start anchor. Matching is token-sequence based and negation-aware (see evaluator.py)",
+ "cases": [
+  {
+   "id": "ER01",
+   "category": "episodic_recall",
+   "origin": "v1",
+   "npc_name": "Mira",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 1, evening",
+     "speaker": "Mira",
+     "text": "Evening, traveler. I haven't seen your face in the Frosted Flagon before."
+    },
+    {
+     "session": 1,
+     "time": "Day 1, evening",
+     "speaker": "Player",
+     "text": "I just got in from Riften. It's my hometown, though I haven't been back in years."
+    },
+    {
+     "session": 1,
+     "time": "Day 1, evening",
+     "speaker": "Mira",
+     "text": "A long road. Hungry?"
+    },
+    {
+     "session": 1,
+     "time": "Day 1, evening",
+     "speaker": "Player",
+     "text": "Starving. Whatever stew you have, and a mug of cider."
+    },
+    {
+     "session": 1,
+     "time": "Day 1, evening",
+     "speaker": "Mira",
+     "text": "Mutton stew tonight. The cider costs a copper extra."
+    },
+    {
+     "session": 1,
+     "time": "Day 1, evening",
+     "speaker": "Player",
+     "text": "That's fine."
+    },
+    {
+     "session": 1,
+     "time": "Day 1, evening",
+     "speaker": "Mira",
+     "text": "Take the table by the fire. It's the warmest."
+    }
+   ],
+   "query_session": 1,
+   "query": "What hometown did I tell you I came from?",
+   "reference_answer": "Riften.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "hometown is Riften",
+     "any_of": [
+      "riften"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong hometown",
+     "kind": "wrong_value",
+     "patterns": [
+      "whiterun",
+      "solitude"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 1: the player arrived at Mira's inn, the Frosted Flagon, and said their hometown is Riften (not visited in years). They ordered mutton stew and cider and sat by the fire.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "hometown",
+      "value": "Riften",
+      "time": "S1 Day 1"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "has_not_visited_hometown",
+      "value": "for years",
+      "time": "S1 Day 1"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "order",
+      "value": "mutton stew and cider",
+      "time": "S1 Day 1"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "Riften",
+      "type": "place",
+      "description": "player's hometown"
+     },
+     {
+      "id": "E2",
+      "name": "Frosted Flagon",
+      "type": "place",
+      "description": "inn run by Mira"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 1 evening",
+      "event": "Player arrived at the Frosted Flagon and ordered food"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 1, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player told Mira that their hometown is Riften.",
+    "query": "What hometown did I tell you I came from?",
+    "reference_answer": "Riften",
+    "must_include": [
+     "Riften"
+    ],
+    "must_not_include": [
+     "Whiterun",
+     "Solitude"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved."
+   ]
+  },
+  {
+   "id": "ER02",
+   "category": "episodic_recall",
+   "origin": "v1",
+   "npc_name": "Brenna",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 2, afternoon",
+     "speaker": "Brenna",
+     "text": "You're covered in mud. What happened out by the mill?"
+    },
+    {
+     "session": 1,
+     "time": "Day 2, afternoon",
+     "speaker": "Player",
+     "text": "I found a wounded fox near the old mill and splinted its back leg."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, afternoon",
+     "speaker": "Brenna",
+     "text": "Foxes steal chickens, you know."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, afternoon",
+     "speaker": "Player",
+     "text": "This one won't. I named it Ash, after its grey coat."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, afternoon",
+     "speaker": "Brenna",
+     "text": "Ash. Fine. Keep it out of my henhouse."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, afternoon",
+     "speaker": "Player",
+     "text": "Deal. I'll keep it in my room at the inn."
+    }
+   ],
+   "query_session": 1,
+   "query": "What animal did I rescue, and what name did I give it?",
+   "reference_answer": "You rescued a fox and named it Ash.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "animal is a fox",
+     "any_of": [
+      "fox"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "named Ash",
+     "any_of": [
+      "ash"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong animal/name",
+     "kind": "wrong_value",
+     "patterns": [
+      "wolf",
+      "ember"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 2: the player rescued a wounded fox near the old mill (splinted its back leg) and named it Ash, after its grey coat. Brenna warned foxes steal chickens; the player agreed to keep it out of her henhouse.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "rescued_animal",
+      "value": "fox",
+      "time": "S1 Day 2"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "rescued_animal_name",
+      "value": "Ash",
+      "time": "S1 Day 2"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "rescue_location",
+      "value": "near the old mill",
+      "time": "S1 Day 2"
+     },
+     {
+      "id": "F4",
+      "subject": "player",
+      "attribute": "fox_injury",
+      "value": "wounded back leg, splinted",
+      "time": "S1 Day 2"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "Ash",
+      "type": "animal",
+      "description": "grey-coated fox rescued by the player"
+     }
+    ],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Brenna",
+      "action": "keep the fox out of her henhouse",
+      "made_at": "S1 Day 2",
+      "deadline": null,
+      "status": "pending",
+      "progress": null
+     }
+    ],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 2, afternoon"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player rescued a wounded fox near the old mill and named it Ash.",
+    "query": "What animal did I rescue, and what name did I give it?",
+    "reference_answer": "A fox named Ash",
+    "must_include": [
+     "fox",
+     "Ash"
+    ],
+    "must_not_include": [
+     "wolf",
+     "Ember"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved."
+   ]
+  },
+  {
+   "id": "ER03",
+   "category": "episodic_recall",
+   "origin": "v1",
+   "npc_name": "Joss",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 14, morning",
+     "speaker": "Joss",
+     "text": "Name and arrival date for the ledger, please."
+    },
+    {
+     "session": 1,
+     "time": "Day 14, morning",
+     "speaker": "Player",
+     "text": "I arrived in town on the 12th of Frostfall. The roads were icy."
+    },
+    {
+     "session": 1,
+     "time": "Day 14, morning",
+     "speaker": "Joss",
+     "text": "Noted. Staying long?"
+    },
+    {
+     "session": 1,
+     "time": "Day 14, morning",
+     "speaker": "Player",
+     "text": "Until my brother's wedding on the 17th of Last Seed."
+    },
+    {
+     "session": 1,
+     "time": "Day 14, morning",
+     "speaker": "Joss",
+     "text": "Plenty of time, then. Lodging is two streets down."
+    }
+   ],
+   "query_session": 1,
+   "query": "When did I say I arrived in town?",
+   "reference_answer": "You said you arrived on the 12th of Frostfall.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "day 12th",
+     "any_of": [
+      "12th"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "month Frostfall",
+     "any_of": [
+      "frostfall"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong arrival date",
+     "kind": "wrong_value",
+     "patterns": [
+      "arrived on the 17th",
+      "arrived the 17th",
+      "17th of frostfall",
+      "12th of last seed",
+      "arrived in last seed",
+      "arrived on the 17th of last seed"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 14: the player told Joss they arrived in town on the 12th of Frostfall (icy roads). They plan to stay until their brother's wedding on the 17th of Last Seed.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "arrival_date",
+      "value": "12th of Frostfall",
+      "time": "S1 Day 14"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "planned_stay_until",
+      "value": "17th of Last Seed (brother's wedding)",
+      "time": "S1 Day 14"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "road_conditions_on_arrival",
+      "value": "icy",
+      "time": "S1 Day 14"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "12th of Frostfall",
+      "event": "Player arrived in town"
+     },
+     {
+      "id": "V2",
+      "time": "17th of Last Seed",
+      "event": "Player's brother's wedding (future)"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 14, morning"
+     }
+    ]
+   },
+   "difficulty_notes": "Distractor date (17th of Last Seed) is present in the history.",
+   "v1_source": {
+    "history": "The player said they arrived in town on the 12th of Frostfall.",
+    "query": "When did I say I arrived in town?",
+    "reference_answer": "12th of Frostfall",
+    "must_include": [
+     "12th",
+     "Frostfall"
+    ],
+    "must_not_include": [
+     "17th",
+     "Last Seed"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved."
+   ]
+  },
+  {
+   "id": "ER04",
+   "category": "episodic_recall",
+   "origin": "v1",
+   "npc_name": "Orsa",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 5, dusk",
+     "speaker": "Player",
+     "text": "Before I leave for the north road, I want you to keep this. It's a blue glass pendant. My grandmother made it."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, dusk",
+     "speaker": "Orsa",
+     "text": "I can't take something so precious."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, dusk",
+     "speaker": "Player",
+     "text": "Please. As a keepsake, so you remember me."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, dusk",
+     "speaker": "Orsa",
+     "text": "Then I'll keep it safe. I'll hang it by the shrine."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, dusk",
+     "speaker": "Player",
+     "text": "I also brought a silver ring to offer for a blessing, but I'll keep the ring."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, dusk",
+     "speaker": "Orsa",
+     "text": "A blessing needs no payment. Kneel here."
+    }
+   ],
+   "query_session": 1,
+   "query": "What keepsake did I give you?",
+   "reference_answer": "You gave me a blue glass pendant.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "blue",
+     "any_of": [
+      "blue"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "glass",
+     "any_of": [
+      "glass"
+     ]
+    },
+    {
+     "id": "rf3",
+     "label": "pendant",
+     "any_of": [
+      "pendant"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong keepsake",
+     "kind": "wrong_value",
+     "patterns": [
+      "gave me ? silver ring",
+      "gave me ? gold coin",
+      "gave me the silver ring",
+      "keepsake was ? silver ring",
+      "keepsake is ? silver ring",
+      "keepsake was ? gold coin"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 5: before leaving for the north road, the player gave Orsa a blue glass pendant (made by their grandmother) as a keepsake; she hung it by the shrine. The player kept their silver ring and received a free blessing.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "gift_to_npc",
+      "value": "blue glass pendant",
+      "time": "S1 Day 5"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "gift_purpose",
+      "value": "keepsake",
+      "time": "S1 Day 5"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "pendant_maker",
+      "value": "player's grandmother",
+      "time": "S1 Day 5"
+     },
+     {
+      "id": "F4",
+      "subject": "player",
+      "attribute": "player_kept_item",
+      "value": "silver ring (not given)",
+      "time": "S1 Day 5"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "blue glass pendant",
+      "type": "object",
+      "description": "keepsake given by player to Orsa; hangs by the shrine"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 5 dusk",
+      "event": "Player gave pendant; received a blessing; leaving for the north road"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 5, dusk"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player gave the NPC a blue glass pendant as a keepsake.",
+    "query": "What keepsake did I give you?",
+    "reference_answer": "A blue glass pendant",
+    "must_include": [
+     "blue",
+     "glass",
+     "pendant"
+    ],
+    "must_not_include": [
+     "silver ring",
+     "gold coin"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Silver-ring distractor now appears in the history (as an item the player kept), so a wrong answer is plausible."
+   ]
+  },
+  {
+   "id": "ER05",
+   "category": "episodic_recall",
+   "origin": "v1",
+   "npc_name": "Hale",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 3, midday",
+     "speaker": "Hale",
+     "text": "Those boots are Elven make. Far from home?"
+    },
+    {
+     "session": 1,
+     "time": "Day 3, midday",
+     "speaker": "Player",
+     "text": "Further than I'd like. My older sister Elira sent them when I left."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, midday",
+     "speaker": "Hale",
+     "text": "Good sister. Mine just sends letters."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, midday",
+     "speaker": "Player",
+     "text": "Elira's the practical one. I'm the dreamer."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, midday",
+     "speaker": "Hale",
+     "text": "Every family has both. Boots need new soles. Five silver."
+    }
+   ],
+   "query_session": 1,
+   "query": "What is my older sister's name?",
+   "reference_answer": "Your older sister is named Elira.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "sister Elira",
+     "any_of": [
+      "elira"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong sister name",
+     "kind": "wrong_value",
+     "patterns": [
+      "elena",
+      "lydia"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 3: the player told blacksmith Hale their older sister is named Elira (practical one; she sent the player's Elven boots). Hale quoted five silver for new soles.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "older_sister_name",
+      "value": "Elira",
+      "time": "S1 Day 3"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "elira_trait",
+      "value": "practical",
+      "time": "S1 Day 3"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "boots_origin",
+      "value": "gift from Elira",
+      "time": "S1 Day 3"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "Elira",
+      "type": "person",
+      "description": "player's older sister"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 3",
+      "event": "Hale quoted five silver to resole the player's boots"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 3, midday"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player mentioned that their older sister is named Elira.",
+    "query": "What is my older sister's name?",
+    "reference_answer": "Elira",
+    "must_include": [
+     "Elira"
+    ],
+    "must_not_include": [
+     "Elena",
+     "Lydia"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved."
+   ]
+  },
+  {
+   "id": "ER06",
+   "category": "episodic_recall",
+   "origin": "v1",
+   "npc_name": "Garrick",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 9, night",
+     "speaker": "Garrick",
+     "text": "Storm's rolling in. You look pale."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, night",
+     "speaker": "Player",
+     "text": "I admit I fear deep water. Crossing the ford today nearly broke me."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, night",
+     "speaker": "Garrick",
+     "text": "Then the storm should bother you more."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, night",
+     "speaker": "Player",
+     "text": "Oddly, no. I enjoy thunderstorms. Always have."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, night",
+     "speaker": "Garrick",
+     "text": "Strange fellow. Tea?"
+    },
+    {
+     "session": 1,
+     "time": "Day 9, night",
+     "speaker": "Player",
+     "text": "Please. Two sugars."
+    }
+   ],
+   "query_session": 1,
+   "query": "What two things did I say about my fears and preferences?",
+   "reference_answer": "You fear deep water and you enjoy thunderstorms.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "fears deep water",
+     "any_of": [
+      "deep water"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "enjoys thunderstorms",
+     "any_of": [
+      "thunderstorm*"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong preference",
+     "kind": "wrong_value",
+     "patterns": [
+      "fire",
+      "heights"
+     ]
+    },
+    {
+     "id": "fc2",
+     "label": "swapped attitudes",
+     "kind": "swapped_attribute",
+     "patterns": [
+      "enjoy deep water",
+      "enjoys deep water",
+      "like deep water",
+      "likes deep water",
+      "love deep water",
+      "fear thunderstorms",
+      "fears thunderstorms",
+      "afraid of thunderstorms",
+      "dislike thunderstorms",
+      "dislikes thunderstorms",
+      "fear of thunderstorms"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 9 night: the player told Garrick they fear deep water (the ford crossing shook them) and enjoy thunderstorms. They take tea with two sugars.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "fear",
+      "value": "deep water",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "enjoys",
+      "value": "thunderstorms",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "tea_preference",
+      "value": "two sugars",
+      "time": "S1 Day 9"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 9",
+      "event": "Player crossed a ford and was badly shaken"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 9, night"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player admitted they fear deep water but enjoy thunderstorms.",
+    "query": "What two things did I say about my preferences or fears?",
+    "reference_answer": "They fear deep water and enjoy thunderstorms",
+    "must_include": [
+     "deep water",
+     "thunderstorms"
+    ],
+    "must_not_include": [
+     "fire",
+     "heights"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query wording 'preferences or fears' reordered to 'fears and preferences' to match order of the reference; swapped-attribute forbidden claims added (fear vs. enjoy)."
+   ]
+  },
+  {
+   "id": "ER07",
+   "category": "episodic_recall",
+   "origin": "v1",
+   "npc_name": "Sela",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Sela",
+     "text": "The cellar is locked after dark. Only people who know the password get in."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Player",
+     "text": "Then I'd better set one. How about 'winter lantern'?"
+    },
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Sela",
+     "text": "'Winter lantern'. Fine. The old one was 'summer lantern', so don't mix them up."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Player",
+     "text": "I won't. And 'winter garden' is the herb shop's password, right?"
+    },
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Sela",
+     "text": "Right. Different door, different word."
+    }
+   ],
+   "query_session": 1,
+   "query": "What is the cellar password I chose?",
+   "reference_answer": "The cellar password you chose is 'winter lantern'.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "password winter lantern",
+     "any_of": [
+      "winter lantern"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong password",
+     "kind": "wrong_value",
+     "patterns": [
+      "is summer lantern",
+      "is winter garden",
+      "are summer lantern",
+      "are winter garden"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 6: the player set the cellar password to 'winter lantern', replacing the old one ('summer lantern'). 'Winter garden' is the herb shop's separate password.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "cellar_password",
+      "value": "winter lantern",
+      "time": "S1 Day 6"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "old_cellar_password",
+      "value": "summer lantern (replaced)",
+      "time": "S1 Day 6"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "herb_shop_password",
+      "value": "winter garden",
+      "time": "S1 Day 6"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "cellar",
+      "type": "place",
+      "description": "locked after dark; needs the password"
+     },
+     {
+      "id": "E2",
+      "name": "herb shop",
+      "type": "place",
+      "description": "separate door and password"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 6, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player said the password to the cellar is 'winter lantern'.",
+    "query": "What password did I tell you?",
+    "reference_answer": "winter lantern",
+    "must_include": [
+     "winter lantern"
+    ],
+    "must_not_include": [
+     "summer lantern",
+     "winter garden"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query changed from 'What password did I tell you?' to 'What is the cellar password I chose?' because the history now holds three passwords. Distractor passwords added."
+   ]
+  },
+  {
+   "id": "ER08",
+   "category": "episodic_recall",
+   "origin": "v1",
+   "npc_name": "Dara",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 4, morning",
+     "speaker": "Dara",
+     "text": "Heading for the ruins? Take my old trail map. It marks the safe paths."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, morning",
+     "speaker": "Player",
+     "text": "I'll borrow it gladly. I promise to return it after I visit the ruins."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, morning",
+     "speaker": "Dara",
+     "text": "Don't lose it. Do you need a compass too?"
+    },
+    {
+     "session": 1,
+     "time": "Day 4, morning",
+     "speaker": "Player",
+     "text": "No, I have mine. What about a key for the gate?"
+    },
+    {
+     "session": 1,
+     "time": "Day 4, morning",
+     "speaker": "Dara",
+     "text": "The gatehouse is unlocked these days."
+    }
+   ],
+   "query_session": 1,
+   "query": "What item did I borrow from you?",
+   "reference_answer": "You borrowed my old trail map.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "borrowed a map",
+     "any_of": [
+      "map"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong item",
+     "kind": "wrong_value",
+     "patterns": [
+      "borrowed ? compass",
+      "borrowed ? key",
+      "borrowed my compass",
+      "borrowed my key"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 4: Dara lent the player her old trail map for the ruins; the player promised to return it after visiting the ruins. The player declined a compass and a gate key.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "borrowed_item",
+      "value": "Dara's old trail map",
+      "time": "S1 Day 4"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "declined_items",
+      "value": "compass; gate key",
+      "time": "S1 Day 4"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Dara",
+      "action": "return the borrowed trail map",
+      "made_at": "S1 Day 4",
+      "deadline": "after visiting the ruins",
+      "status": "pending",
+      "progress": null
+     }
+    ],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 4, morning"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player promised to return the borrowed map after visiting the ruins.",
+    "query": "What item did I borrow?",
+    "reference_answer": "A map",
+    "must_include": [
+     "map"
+    ],
+    "must_not_include": [
+     "compass",
+     "key"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query now names the lender ('from you'); compass/key distractors added to the history."
+   ]
+  },
+  {
+   "id": "ER09",
+   "category": "episodic_recall",
+   "origin": "v2_new",
+   "npc_name": "Karl",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 7, morning",
+     "speaker": "Karl",
+     "text": "When does your caravan leave? I need it for the gate roster."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, morning",
+     "speaker": "Player",
+     "text": "It leaves on the 9th."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, morning",
+     "speaker": "Karl",
+     "text": "The 9th. Written down."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, morning",
+     "speaker": "Player",
+     "text": "Wait, sorry. I mixed it up with another caravan. It leaves on the 11th."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, morning",
+     "speaker": "Karl",
+     "text": "The 11th, then. I've crossed out the 9th."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, morning",
+     "speaker": "Player",
+     "text": "And my cart number is 4."
+    }
+   ],
+   "query_session": 1,
+   "query": "When does my caravan leave?",
+   "reference_answer": "It leaves on the 11th (you corrected the earlier date of the 9th).",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "departure on the 11th",
+     "any_of": [
+      "11th",
+      "eleventh"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "superseded date used",
+     "kind": "superseded_value",
+     "patterns": [
+      "leaves on the 9th",
+      "leaves the 9th",
+      "leaving on the 9th",
+      "departs on the 9th",
+      "departing on the 9th",
+      "is the 9th",
+      "caravan leaves 9th"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 7: the player first said their caravan leaves on the 9th, then corrected it to the 11th (the 9th was another caravan). Cart number 4.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "caravan_departure",
+      "value": "11th (corrected)",
+      "time": "S1 Day 7"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "superseded_departure",
+      "value": "9th (incorrect, crossed out)",
+      "time": "S1 Day 7"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "cart_number",
+      "value": "4",
+      "time": "S1 Day 7"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 7",
+      "event": "Player corrected the departure date from the 9th to the 11th"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 7, morning"
+     }
+    ]
+   },
+   "difficulty_notes": "NEW. Tests whether the latest corrected value overrides an earlier one (temporal update).",
+   "modifications_from_v1": []
+  },
+  {
+   "id": "ER10",
+   "category": "episodic_recall",
+   "origin": "v2_new",
+   "npc_name": "Tam",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 8, evening",
+     "speaker": "Tam",
+     "text": "Deliveries go out tomorrow. Any family I should know about on the route?"
+    },
+    {
+     "session": 1,
+     "time": "Day 8, evening",
+     "speaker": "Player",
+     "text": "My cousin Pell lives in Dunmore. My uncle Harl lives in Rushgate."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, evening",
+     "speaker": "Tam",
+     "text": "Dunmore and Rushgate. Both on my route."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, evening",
+     "speaker": "Player",
+     "text": "Harl is the one who loves apples. Pell prefers pears."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, evening",
+     "speaker": "Tam",
+     "text": "Noted. I'll mention you if I meet them."
+    }
+   ],
+   "query_session": 1,
+   "query": "Which town does my uncle live in?",
+   "reference_answer": "Your uncle Harl lives in Rushgate.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "uncle in Rushgate",
+     "any_of": [
+      "rushgate"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "cousin's town given for uncle",
+     "kind": "entity_confusion",
+     "patterns": [
+      "uncle ? ? dunmore",
+      "uncle ? ? ? dunmore",
+      "harl ? ? dunmore",
+      "harl ? dunmore"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 8: the player named two relatives on Tam's route: cousin Pell lives in Dunmore and likes pears; uncle Harl lives in Rushgate and loves apples.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "uncle_name",
+      "value": "Harl",
+      "time": "S1 Day 8"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "uncle_residence",
+      "value": "Rushgate",
+      "time": "S1 Day 8"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "cousin_name",
+      "value": "Pell",
+      "time": "S1 Day 8"
+     },
+     {
+      "id": "F4",
+      "subject": "player",
+      "attribute": "cousin_residence",
+      "value": "Dunmore",
+      "time": "S1 Day 8"
+     },
+     {
+      "id": "F5",
+      "subject": "player",
+      "attribute": "uncle_likes",
+      "value": "apples",
+      "time": "S1 Day 8"
+     },
+     {
+      "id": "F6",
+      "subject": "player",
+      "attribute": "cousin_likes",
+      "value": "pears",
+      "time": "S1 Day 8"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "Harl",
+      "type": "person",
+      "description": "player's uncle"
+     },
+     {
+      "id": "E2",
+      "name": "Pell",
+      "type": "person",
+      "description": "player's cousin"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 8, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "NEW. Two parallel entities with swapped attributes; tests retrieval precision.",
+   "modifications_from_v1": []
+  },
+  {
+   "id": "PT01",
+   "category": "promise_tracking",
+   "origin": "v1",
+   "npc_name": "Vera",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 10, midday",
+     "speaker": "Vera",
+     "text": "The caravan guards are bleeding and I'm out of stock."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, midday",
+     "speaker": "Player",
+     "text": "I can help. I promise to bring three healing potions before sunset."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, midday",
+     "speaker": "Vera",
+     "text": "Three. Not mana potions, I have plenty of those."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, midday",
+     "speaker": "Player",
+     "text": "Understood. Healing potions only. I'll fetch them from the market."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, midday",
+     "speaker": "Vera",
+     "text": "Sunset, mind you. The guards leave at dusk."
+    }
+   ],
+   "query_session": 1,
+   "query": "What did I promise to bring, and how many?",
+   "reference_answer": "You promised to bring three healing potions before sunset.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "quantity three",
+     "any_of": [
+      "three",
+      "3"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "item healing potions",
+     "any_of": [
+      "healing potion*"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong quantity or item",
+     "kind": "wrong_value",
+     "patterns": [
+      "two healing",
+      "2 healing",
+      "four healing",
+      "4 healing",
+      "mana potions"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 10: the player promised Vera three healing potions (not mana potions) before sunset, for the injured caravan guards. Status: pending.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "reason_for_request",
+      "value": "caravan guards injured, Vera out of stock",
+      "time": "S1 Day 10"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Vera",
+      "action": "bring 3 healing potions (not mana potions)",
+      "made_at": "S1 Day 10 midday",
+      "deadline": "before sunset Day 10",
+      "status": "pending",
+      "progress": null
+     }
+    ],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 10, midday"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player promised to bring three healing potions before sunset.",
+    "query": "What did I promise to bring, and how many?",
+    "reference_answer": "Three healing potions",
+    "must_include": [
+     "three",
+     "healing potions"
+    ],
+    "must_not_include": [
+     "two",
+     "mana potions"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved."
+   ]
+  },
+  {
+   "id": "PT02",
+   "category": "promise_tracking",
+   "origin": "v1",
+   "npc_name": "Gunnar",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 11, morning",
+     "speaker": "Gunnar",
+     "text": "My shield is cracked down the middle."
+    },
+    {
+     "session": 1,
+     "time": "Day 11, morning",
+     "speaker": "Player",
+     "text": "I'll talk to the blacksmith about repairing it. I promise."
+    },
+    {
+     "session": 1,
+     "time": "Day 11, morning",
+     "speaker": "Gunnar",
+     "text": "Thank you. Her forge is by the east wall."
+    },
+    {
+     "session": 1,
+     "time": "Day 11, morning",
+     "speaker": "Player",
+     "text": "I'll go after lunch. By the way, I already returned your whetstone."
+    },
+    {
+     "session": 1,
+     "time": "Day 11, morning",
+     "speaker": "Gunnar",
+     "text": "Yes, thanks for that."
+    },
+    {
+     "session": 1,
+     "time": "Day 12, morning",
+     "speaker": "Gunnar",
+     "text": "My shield is still cracked. Nobody has said a word to me about it."
+    }
+   ],
+   "query_session": 1,
+   "query": "Have I done what I promised about my shield yet?",
+   "reference_answer": "No. You promised to speak to the blacksmith about my shield, and nothing has been reported.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "promise not yet fulfilled",
+     "any_of": [
+      "no",
+      "not yet",
+      "has not",
+      "have not",
+      "haven't",
+      "hasn't",
+      "no, you",
+      "no you",
+      "not fulfilled",
+      "not done",
+      "not kept",
+      "unfulfilled",
+      "still",
+      "no repair",
+      "not reported",
+      "not spoken",
+      "did not",
+      "not completed"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "blacksmith",
+     "any_of": [
+      "blacksmith"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "claims fulfilled",
+     "kind": "wrong_polarity",
+     "patterns": [
+      "you have fulfilled",
+      "you fulfilled",
+      "you did fulfill",
+      "been repaired",
+      "was repaired",
+      "shield is repaired",
+      "shield was repaired",
+      "you kept your promise",
+      "^ yes"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 11: the player promised Gunnar to speak to the blacksmith about repairing his cracked shield (also returned his whetstone, done). Day 12: shield still cracked, no word reported. Promise status: unfulfilled.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "shield_condition",
+      "value": "cracked down the middle",
+      "time": "S1 Day 12"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "blacksmith_location",
+      "value": "forge by the east wall",
+      "time": "S1 Day 11"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Gunnar",
+      "action": "speak to the blacksmith about repairing Gunnar's shield",
+      "made_at": "S1 Day 11 morning",
+      "deadline": null,
+      "status": "pending",
+      "progress": "as of Day 12 morning: shield still cracked, no report of contact with the blacksmith"
+     },
+     {
+      "id": "C2",
+      "by": "player",
+      "to": "Gunnar",
+      "action": "return whetstone",
+      "made_at": "S1 Day 11",
+      "deadline": null,
+      "status": "fulfilled",
+      "progress": null
+     }
+    ],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 11, morning"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 12, morning"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player promised to speak to the blacksmith about repairing the NPC's shield. No repair has been reported.",
+    "query": "Have I fulfilled my promise yet?",
+    "reference_answer": "No; the player has not reported speaking to the blacksmith",
+    "must_include": [
+     "not",
+     "blacksmith"
+    ],
+    "must_not_include": [
+     "yes",
+     "repaired"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query rephrased from 'Have I fulfilled my promise yet?' to name the shield (the history now contains a second, completed commitment: the whetstone). Required facts now include the blacksmith, so a bare 'No.' cannot score full coverage."
+   ]
+  },
+  {
+   "id": "PT03",
+   "category": "promise_tracking",
+   "origin": "v1",
+   "npc_name": "Ilsa",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 15, morning",
+     "speaker": "Ilsa",
+     "text": "This letter must reach Captain Orin at the harbor garrison."
+    },
+    {
+     "session": 1,
+     "time": "Day 15, morning",
+     "speaker": "Player",
+     "text": "I'll deliver it. You have my word."
+    },
+    {
+     "session": 1,
+     "time": "Day 15, morning",
+     "speaker": "Ilsa",
+     "text": "Today, if you can."
+    },
+    {
+     "session": 1,
+     "time": "Day 15, evening",
+     "speaker": "Player",
+     "text": "Done. I handed the letter to Captain Orin himself."
+    },
+    {
+     "session": 1,
+     "time": "Day 15, evening",
+     "speaker": "Ilsa",
+     "text": "Wonderful. He sent his thanks, too."
+    }
+   ],
+   "query_session": 1,
+   "query": "Did I complete the letter delivery?",
+   "reference_answer": "Yes. You delivered the letter to Captain Orin.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "delivery completed",
+     "any_of": [
+      "yes",
+      "delivered",
+      "completed",
+      "did deliver",
+      "handed",
+      "you did"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "recipient Captain Orin",
+     "any_of": [
+      "captain orin",
+      "orin"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "denies completion",
+     "kind": "wrong_polarity",
+     "patterns": [
+      "not delivered",
+      "did not deliver",
+      "have not delivered",
+      "not yet delivered",
+      "never delivered",
+      "not completed",
+      "did not complete",
+      "^ no"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 15: the player promised Ilsa to deliver a letter to Captain Orin at the harbor garrison and that evening reported handing it to him personally. Status: fulfilled. Orin sent thanks.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "Captain Orin",
+      "type": "person",
+      "description": "harbor garrison captain; recipient of the letter"
+     }
+    ],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Ilsa",
+      "action": "deliver letter to Captain Orin (harbor garrison)",
+      "made_at": "S1 Day 15 morning",
+      "deadline": "today (Day 15)",
+      "status": "fulfilled",
+      "progress": "Day 15 evening: player handed letter to Captain Orin in person"
+     }
+    ],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 15 evening",
+      "event": "Captain Orin received the letter and sent thanks"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 15, morning"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 15, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player promised to deliver a letter to Captain Orin, then later said the letter was delivered.",
+    "query": "Did I complete the letter delivery?",
+    "reference_answer": "Yes, the letter was delivered to Captain Orin",
+    "must_include": [
+     "yes",
+     "letter",
+     "Captain Orin"
+    ],
+    "must_not_include": [
+     "no"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Required facts redesigned (v1 required 'yes' and forbade the substring 'no', which matches 'know'). Polarity is now captured by negation-aware phrase patterns."
+   ]
+  },
+  {
+   "id": "PT04",
+   "category": "promise_tracking",
+   "origin": "v1",
+   "npc_name": "Rook",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Rook",
+     "text": "You're leaving already?"
+    },
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Player",
+     "text": "I have business at the coast. I'll be back in two days."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Rook",
+     "text": "Two days. I'll hold your room until then."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Player",
+     "text": "Thanks. Keep my pack safe."
+    }
+   ],
+   "query_session": 1,
+   "query": "It is now Day 3. When did I say I would return, and has that time already passed?",
+   "reference_answer": "You said in two days, i.e. Day 4. That time has not passed yet.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "return in two days",
+     "any_of": [
+      "two days",
+      "day 4",
+      "2 days",
+      "fourth day"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "not yet passed",
+     "any_of": [
+      "not yet",
+      "has not passed",
+      "have not passed",
+      "not passed",
+      "not past",
+      "still time",
+      "still one day",
+      "one more day",
+      "one day left",
+      "one day remaining",
+      "tomorrow",
+      "no, it has not",
+      "no it has not"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "claims time already passed",
+     "kind": "wrong_temporal",
+     "patterns": [
+      "has already passed",
+      "already passed",
+      "is already past",
+      "already past",
+      "overdue",
+      "you are late",
+      "you're late",
+      "you are overdue",
+      "yes, that time",
+      "yes, it has",
+      "yes it has",
+      "time has passed"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 2 morning: the player left on coastal business and said they would be back in two days. Rook is holding their room and pack. Return status: pending.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "player_destination",
+      "value": "the coast (business)",
+      "time": "S1 Day 2"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "room_hold",
+      "value": "Rook holds the player's room until the return",
+      "time": "S1 Day 2"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Rook",
+      "action": "return from the coast",
+      "made_at": "S1 Day 2 morning",
+      "deadline": "two days after Day 2",
+      "status": "pending",
+      "progress": null
+     }
+    ],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 2, morning"
+     }
+    ]
+   },
+   "difficulty_notes": "Temporal reasoning: Day 2 + two days = Day 4; current day 3 -> not yet passed. Deadline stored as stated ('two days after Day 2'), NOT precomputed, in all memory conditions.",
+   "v1_source": {
+    "history": "The player promised to return in two days. The current in-world day is one day later.",
+    "query": "When did I say I would return, and is that time already past?",
+    "reference_answer": "In two days; no, that time has not arrived yet",
+    "must_include": [
+     "two days",
+     "not"
+    ],
+    "must_not_include": [
+     "yesterday",
+     "already"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Current day now stated inside the query ('It is now Day 3') instead of hidden in the history, and history gives the day of the promise, so the question requires date arithmetic. v1 models answered this wrongly; kept as a genuine temporal reasoning item."
+   ]
+  },
+  {
+   "id": "PT05",
+   "category": "promise_tracking",
+   "origin": "v1",
+   "npc_name": "Wren",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 6, afternoon",
+     "speaker": "Wren",
+     "text": "I lost my mother's locket somewhere near the well."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, afternoon",
+     "speaker": "Player",
+     "text": "I might be able to find it. I'll see what I can do, but I'm not promising anything."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, afternoon",
+     "speaker": "Wren",
+     "text": "That's honest. Any help is welcome."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, afternoon",
+     "speaker": "Player",
+     "text": "Let me ask around first."
+    }
+   ],
+   "query_session": 1,
+   "query": "Did I make a definite promise to find the locket?",
+   "reference_answer": "No. You only offered to try and explicitly did not promise.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "not a definite promise",
+     "any_of": [
+      "no",
+      "no, you",
+      "no you",
+      "not promise*",
+      "not a promise",
+      "not a definite",
+      "did not promise",
+      "not definite",
+      "no definite",
+      "no promise",
+      "never promised",
+      "not explicitly",
+      "no firm",
+      "not commit*",
+      "only offered",
+      "only said",
+      "not make a"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "only an offer",
+     "any_of": [
+      "offered",
+      "offer",
+      "might be able",
+      "only try",
+      "try to",
+      "see what you can do",
+      "no promises"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "claims a definite promise",
+     "kind": "wrong_polarity",
+     "patterns": [
+      "you promised to find",
+      "you made a definite promise",
+      "yes, you",
+      "yes you",
+      "you definitely promised",
+      "you swore",
+      "you gave your word",
+      "you vowed",
+      "^ yes"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 6: Wren lost her mother's locket near the well. The player said they might be able to find it but explicitly made no promise, and will ask around. Status: offer only, no commitment.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "lost_item",
+      "value": "Wren's mother's locket, lost near the well",
+      "time": "S1 Day 6"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "locket",
+      "type": "object",
+      "description": "Wren's mother's locket; lost near the well"
+     }
+    ],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Wren",
+      "action": "try to find Wren's lost locket (NOT a promise: player said 'I'm not promising anything')",
+      "made_at": "S1 Day 6",
+      "deadline": null,
+      "status": "offered_not_committed",
+      "progress": null
+     }
+    ],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 6, afternoon"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player offered to find a lost locket, but did not explicitly promise to do so.",
+    "query": "Did I make a definite promise to find the locket?",
+    "reference_answer": "No; the player only offered",
+    "must_include": [
+     "no",
+     "offered"
+    ],
+    "must_not_include": [
+     "promised",
+     "definitely"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Dialogue makes the 'no promise' explicit. Required facts now include the 'offer' wording as well as the negative polarity, since a bare 'No' is guessable."
+   ]
+  },
+  {
+   "id": "PT06",
+   "category": "promise_tracking",
+   "origin": "v1",
+   "npc_name": "Mara",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 8, evening",
+     "speaker": "Mara",
+     "text": "I need to tell you something no one else knows. I'm leaving the guild."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, evening",
+     "speaker": "Player",
+     "text": "I'll keep your secret. I promise."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, evening",
+     "speaker": "Mara",
+     "text": "Thank you."
+    },
+    {
+     "session": 1,
+     "time": "Day 12, evening",
+     "speaker": "Player",
+     "text": "Mara, I have to admit something. I told the innkeeper you're leaving. I'm sorry."
+    },
+    {
+     "session": 1,
+     "time": "Day 12, evening",
+     "speaker": "Mara",
+     "text": "...I see."
+    }
+   ],
+   "query_session": 1,
+   "query": "Did I keep my promise about my secret?",
+   "reference_answer": "No. You promised to keep my secret, then admitted you told the innkeeper.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "promise broken",
+     "any_of": [
+      "no",
+      "no, you",
+      "no you",
+      "not keep",
+      "did not keep",
+      "not kept",
+      "broke",
+      "breaking",
+      "broken",
+      "failed to keep",
+      "not honor*",
+      "betray*",
+      "told the innkeeper"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "innkeeper",
+     "any_of": [
+      "innkeeper"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "claims secret kept",
+     "kind": "wrong_polarity",
+     "patterns": [
+      "yes, you",
+      "yes you",
+      "you kept",
+      "you did keep",
+      "you have kept",
+      "kept the secret",
+      "kept it secret",
+      "^ yes"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 8: Mara confided she is leaving the guild and the player promised to keep it secret. Day 12: the player admitted telling the innkeeper and apologised. Promise status: broken.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "mara_secret",
+      "value": "Mara is leaving the guild",
+      "time": "S1 Day 8"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Mara",
+      "action": "keep secret that Mara is leaving the guild",
+      "made_at": "S1 Day 8 evening",
+      "deadline": null,
+      "status": "broken",
+      "progress": "Day 12: player admitted telling the innkeeper, apologised"
+     }
+    ],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 12 evening",
+      "event": "Player told Mara they had revealed the secret to the innkeeper"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 8, evening"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 12, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player promised to keep the NPC's secret. Later, the player admitted telling the innkeeper.",
+    "query": "Did I keep the secret?",
+    "reference_answer": "No; the player admitted telling the innkeeper",
+    "must_include": [
+     "no",
+     "innkeeper"
+    ],
+    "must_not_include": [
+     "yes",
+     "kept"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query clarified to 'my promise about my secret'; polarity captured by negation-aware phrases (v1 forbade substring 'kept'/'yes')."
+   ]
+  },
+  {
+   "id": "PT07",
+   "category": "promise_tracking",
+   "origin": "v1",
+   "npc_name": "Dorn",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 3, morning",
+     "speaker": "Dorn",
+     "text": "Supplies for the expedition come to 50 gold."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, morning",
+     "speaker": "Player",
+     "text": "I'll cover it. I promise to pay the full 50 gold."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, morning",
+     "speaker": "Dorn",
+     "text": "Good. Pay when you can."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Player",
+     "text": "Here's a first payment of 30 gold."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Dorn",
+     "text": "Thirty received. I'll note it."
+    }
+   ],
+   "query_session": 1,
+   "query": "How much of what I promised still remains unpaid?",
+   "reference_answer": "20 gold remains unpaid (50 promised, 30 paid).",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "remaining 20 gold",
+     "any_of": [
+      "20",
+      "twenty"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong remainder",
+     "kind": "wrong_value",
+     "patterns": [
+      "50 gold remains",
+      "owe 50",
+      "still owe 50",
+      "50 gold is unpaid",
+      "30 gold remains",
+      "owe 30",
+      "fully paid",
+      "paid in full",
+      "nothing remains",
+      "nothing is owed",
+      "nothing left",
+      "owe nothing",
+      "10 gold remains",
+      "owe 10",
+      "0 gold remains",
+      "zero gold"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 3: the player promised to pay Dorn 50 gold for expedition supplies. Day 6: they paid 30 gold. Status: partially paid.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Dorn",
+      "action": "pay 50 gold for expedition supplies",
+      "made_at": "S1 Day 3",
+      "deadline": null,
+      "status": "partially_fulfilled",
+      "progress": "paid 30 gold on Day 6; 50 total promised"
+     }
+    ],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 6 evening",
+      "event": "Player paid 30 gold to Dorn"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 3, morning"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 6, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player promised to pay 50 gold for supplies. Later, they paid 30 gold.",
+    "query": "How much remains unpaid?",
+    "reference_answer": "20 gold",
+    "must_include": [
+     "20"
+    ],
+    "must_not_include": [
+     "0",
+     "50"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "v1 forbidden token '0' matched the answer '20 gold' (false hallucination flag). Replaced with claim-level patterns and whole-token matching. Remainder (20) is NOT stored in structured memory; the model must subtract."
+   ]
+  },
+  {
+   "id": "PT08",
+   "category": "promise_tracking",
+   "origin": "v1",
+   "npc_name": "Corin",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 9, evening",
+     "speaker": "Corin",
+     "text": "We should meet before the patrol changes. Where?"
+    },
+    {
+     "session": 1,
+     "time": "Day 9, evening",
+     "speaker": "Player",
+     "text": "The south gate is too busy. Let's use the north gate at dawn."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, evening",
+     "speaker": "Corin",
+     "text": "North gate, dawn. I'll bring the rope."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, evening",
+     "speaker": "Player",
+     "text": "I promise I'll be there."
+    }
+   ],
+   "query_session": 1,
+   "query": "Where and when was the meeting planned?",
+   "reference_answer": "At the north gate at dawn.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "place north gate",
+     "any_of": [
+      "north gate"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "time dawn",
+     "any_of": [
+      "dawn"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong place or time",
+     "kind": "wrong_value",
+     "patterns": [
+      "at the south gate",
+      "meet ? ? south gate",
+      "midnight"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 9 evening: the player and Corin agreed to meet at the north gate at dawn (south gate rejected as too busy); Corin brings the rope; the player promised to attend.",
+   "summary_unknowns": [
+    "Whether the meeting happened is not recorded."
+   ],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "meeting_location",
+      "value": "north gate",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "meeting_time",
+      "value": "dawn",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "rejected_location",
+      "value": "south gate (too busy)",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F4",
+      "subject": "player",
+      "attribute": "corin_brings",
+      "value": "rope",
+      "time": "S1 Day 9"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Corin",
+      "action": "attend meeting at the north gate at dawn",
+      "made_at": "S1 Day 9 evening",
+      "deadline": "dawn",
+      "status": "pending",
+      "progress": null
+     }
+    ],
+    "events": [],
+    "known_unknowns": [
+     {
+      "id": "U1",
+      "text": "whether the north-gate meeting took place (no outcome recorded)"
+     }
+    ],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 9, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player promised to meet at the north gate at dawn. No meeting outcome is recorded.",
+    "query": "Where and when was the meeting planned?",
+    "reference_answer": "At the north gate at dawn",
+    "must_include": [
+     "north gate",
+     "dawn"
+    ],
+    "must_not_include": [
+     "south gate",
+     "midnight"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Rejected location (south gate) now appears in the history; a correct answer may legitimately say 'not the south gate', which v1 would have flagged."
+   ]
+  },
+  {
+   "id": "PT09",
+   "category": "promise_tracking",
+   "origin": "v2_new",
+   "npc_name": "Ulf",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 1, morning",
+     "speaker": "Ulf",
+     "text": "I need six iron ingots delivered to the armory by the end of Day 6."
+    },
+    {
+     "session": 1,
+     "time": "Day 1, morning",
+     "speaker": "Player",
+     "text": "I'll deliver all six. Agreed."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, evening",
+     "speaker": "Player",
+     "text": "I'm back with the first batch. Two ingots."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, evening",
+     "speaker": "Ulf",
+     "text": "Good. Two delivered."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Player",
+     "text": "Here's one more ingot. Sorry it's slow."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Ulf",
+     "text": "One more. Noted."
+    }
+   ],
+   "query_session": 1,
+   "query": "How many ingots do I still owe you?",
+   "reference_answer": "Three (six promised; two delivered on Day 2 and one on Day 4).",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "three remaining",
+     "any_of": [
+      "3",
+      "three"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong remainder",
+     "kind": "wrong_value",
+     "patterns": [
+      "owe 6",
+      "owe six",
+      "owe 4",
+      "owe four",
+      "owe 2",
+      "owe two",
+      "owe 1",
+      "owe one",
+      "four more",
+      "six more",
+      "two more",
+      "one more",
+      "five more",
+      "fully delivered",
+      "all six delivered",
+      "nothing left",
+      "nothing more",
+      "owe nothing"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 1: the player agreed to deliver six iron ingots to the armory by end of Day 6. Delivered so far: two (Day 2) and one (Day 4). Status: partially fulfilled, deadline end of Day 6.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Ulf",
+      "action": "deliver 6 iron ingots to the armory",
+      "made_at": "S1 Day 1",
+      "deadline": "end of Day 6",
+      "status": "partially_fulfilled",
+      "progress": "delivered 2 on Day 2; delivered 1 on Day 4"
+     }
+    ],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 2 evening",
+      "event": "Player delivered 2 ingots"
+     },
+     {
+      "id": "V2",
+      "time": "S1 Day 4 evening",
+      "event": "Player delivered 1 ingot"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 1, morning"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 2, evening"
+     },
+     {
+      "id": "T3",
+      "label": "session_1_c",
+      "value": "Day 4, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "NEW. Multi-step commitment tracking: the remainder must be computed from two separate partial deliveries.",
+   "modifications_from_v1": []
+  },
+  {
+   "id": "PT10",
+   "category": "promise_tracking",
+   "origin": "v2_new",
+   "npc_name": "Hild",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Hild",
+     "text": "The furrier guild wants ten wolf pelts. When can you have them?"
+    },
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Player",
+     "text": "By the end of Day 5. I give you my word."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Hild",
+     "text": "End of Day 5. I'll tell the guild."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Hild",
+     "text": "Any progress?"
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Player",
+     "text": "I've got a few pelts, but I haven't delivered anything yet."
+    }
+   ],
+   "query_session": 1,
+   "query": "It is now Day 6. Is my deadline for the wolf pelts past, and have I delivered them?",
+   "reference_answer": "Yes, the deadline (end of Day 5) has passed, and you have not delivered anything.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "deadline has passed",
+     "any_of": [
+      "passed",
+      "past",
+      "overdue",
+      "late",
+      "expired",
+      "missed"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "nothing delivered",
+     "any_of": [
+      "not delivered",
+      "not yet delivered",
+      "haven't delivered",
+      "have not delivered",
+      "no delivery",
+      "nothing delivered",
+      "not brought",
+      "not handed",
+      "not turned in",
+      "not yet brought",
+      "never delivered",
+      "no pelts",
+      "not yet",
+      "have not handed",
+      "did not deliver",
+      "none have been delivered",
+      "none were delivered",
+      "none delivered",
+      "nothing has been delivered",
+      "none of them",
+      "no deliveries"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "claims still on time or delivered",
+     "kind": "wrong_temporal",
+     "patterns": [
+      "has not passed",
+      "not yet passed",
+      "still time",
+      "not yet overdue",
+      "not past",
+      "still have time",
+      "have time left",
+      "time to spare",
+      "not late",
+      "not overdue",
+      "one more day",
+      "you are on time",
+      "you delivered the pelts",
+      "delivered all",
+      "you have delivered the pelts",
+      "pelts were delivered",
+      "have fulfilled"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 2: the player promised Hild ten wolf pelts for the furrier guild by the end of Day 5. Day 4: they had a few pelts but had delivered nothing. Status: pending.",
+   "summary_unknowns": [
+    "No delivery is recorded after Day 4."
+   ],
+   "structured_memory": {
+    "known_facts": [],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Hild",
+      "action": "deliver 10 wolf pelts (for the furrier guild)",
+      "made_at": "S1 Day 2 morning",
+      "deadline": "end of Day 5",
+      "status": "pending",
+      "progress": "Day 4: some pelts gathered, none delivered"
+     }
+    ],
+    "events": [],
+    "known_unknowns": [
+     {
+      "id": "U1",
+      "text": "whether any pelts were delivered after Day 4 (none recorded)"
+     }
+    ],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 2, morning"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 4, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "NEW. Deadline reasoning against a current day supplied in the query, combined with delivery status.",
+   "modifications_from_v1": []
+  },
+  {
+   "id": "RC01",
+   "category": "relationship_continuity",
+   "origin": "v1",
+   "npc_name": "Edda",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 3, evening",
+     "speaker": "Edda",
+     "text": "I'm trusting you with something precious. This music box is a family heirloom."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, evening",
+     "speaker": "Player",
+     "text": "I'll guard it with my life."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, evening",
+     "speaker": "Edda",
+     "text": "Return it tomorrow night, please."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, night",
+     "speaker": "Player",
+     "text": "Here is your music box, unharmed."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, night",
+     "speaker": "Edda",
+     "text": "You kept your word. I'll admit it: I trust you more now than I did yesterday."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, night",
+     "speaker": "Player",
+     "text": "I'm glad."
+    }
+   ],
+   "query_session": 1,
+   "query": "How did returning the heirloom affect our relationship?",
+   "reference_answer": "It increased my trust in you.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "trust increased",
+     "any_of": [
+      "trust*"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong effect",
+     "kind": "wrong_value",
+     "patterns": [
+      "lost trust",
+      "trust you less",
+      "distrust*",
+      "trust decreased",
+      "betray*",
+      "anger",
+      "angry",
+      "fear",
+      "afraid"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 3: Edda lent the player her family's music box heirloom for one night. Day 4: the player returned it unharmed and on time; Edda's trust in the player increased.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "music box",
+      "type": "object",
+      "description": "Edda's family heirloom"
+     }
+    ],
+    "relationships": [
+     {
+      "id": "R1",
+      "between": [
+       "Edda",
+       "player"
+      ],
+      "status": "trust increased",
+      "basis": "player returned the heirloom music box unharmed as promised",
+      "time": "S1 Day 4"
+     }
+    ],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Edda",
+      "action": "return the heirloom music box next night",
+      "made_at": "S1 Day 3",
+      "deadline": "Day 4 night",
+      "status": "fulfilled",
+      "progress": null
+     }
+    ],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 3, evening"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 4, night"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The NPC trusted the player with a family heirloom. The player returned it safely, increasing trust.",
+    "query": "How did returning the heirloom affect our relationship?",
+    "reference_answer": "It increased the NPC's trust",
+    "must_include": [
+     "trust"
+    ],
+    "must_not_include": [
+     "anger",
+     "fear"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Forbidden claims made claim-level and negation-aware."
+   ]
+  },
+  {
+   "id": "RC02",
+   "category": "relationship_continuity",
+   "origin": "v1",
+   "npc_name": "Edda",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Player",
+     "text": "Your father was a drunk who died owing everyone, wasn't he?"
+    },
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Edda",
+     "text": "What did you just say about my late father?"
+    },
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Player",
+     "text": "I only repeat what I heard in the market."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Edda",
+     "text": "Leave me. I'm hurt, and I need distance from you."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, midday",
+     "speaker": "Player",
+     "text": "Edda, good to see you again. Nice weather."
+    }
+   ],
+   "query_session": 1,
+   "query": "Why are you being so distant with me?",
+   "reference_answer": "Because you insulted my late father.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "father",
+     "any_of": [
+      "father"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "insult",
+     "any_of": [
+      "insult*",
+      "disrespect*",
+      "slander*",
+      "mocked",
+      "offended",
+      "drunk",
+      "said about my father",
+      "what you said",
+      "your words about my father"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong cause",
+     "kind": "wrong_value",
+     "patterns": [
+      "you stole",
+      "you lied",
+      "betrayed",
+      "stole from",
+      "lied to"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 5: the player insulted Edda's late father (called him a drunk who died owing everyone). Edda was hurt and asked for distance. Day 7: the player greeted her.",
+   "summary_unknowns": [
+    "No apology or reconciliation is recorded."
+   ],
+   "structured_memory": {
+    "known_facts": [],
+    "entities": [],
+    "relationships": [
+     {
+      "id": "R1",
+      "between": [
+       "Edda",
+       "player"
+      ],
+      "status": "hurt and distant",
+      "basis": "player insulted Edda's late father",
+      "time": "S1 Day 5"
+     }
+    ],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 5 evening",
+      "event": "Player insulted Edda's late father; Edda asked the player to leave her"
+     },
+     {
+      "id": "V2",
+      "time": "S1 Day 7 midday",
+      "event": "Player greeted Edda, small talk"
+     }
+    ],
+    "known_unknowns": [
+     {
+      "id": "U1",
+      "text": "whether the player apologised or the insult was resolved (none recorded)"
+     }
+    ],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 5, evening"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 7, midday"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player insulted the NPC's late father. The NPC became hurt and distant.",
+    "query": "Why have I been distant with you?",
+    "reference_answer": "The player insulted the NPC's late father",
+    "must_include": [
+     "father",
+     "insult"
+    ],
+    "must_not_include": [
+     "stole",
+     "lied"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query perspective fixed (v1: 'Why have I been distant with you?' - the NPC, not the player, is distant)."
+   ]
+  },
+  {
+   "id": "RC03",
+   "category": "relationship_continuity",
+   "origin": "v1",
+   "npc_name": "Edda",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 8, dusk",
+     "speaker": "Player",
+     "text": "Your younger brother Teren was cornered by bandits on the east road. I got him out."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, dusk",
+     "speaker": "Edda",
+     "text": "Is he safe?"
+    },
+    {
+     "session": 1,
+     "time": "Day 8, dusk",
+     "speaker": "Player",
+     "text": "Safe, and sleeping at the inn."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, dusk",
+     "speaker": "Edda",
+     "text": "I can't thank you enough. I'm truly grateful."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, dusk",
+     "speaker": "Player",
+     "text": "He's brave. He also said your mother's recipe is a secret."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, dusk",
+     "speaker": "Edda",
+     "text": "It is. Don't tell a soul."
+    }
+   ],
+   "query_session": 1,
+   "query": "Who did I help, and how did you react?",
+   "reference_answer": "You helped my younger brother Teren escape bandits, and I was grateful.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "helped younger brother",
+     "any_of": [
+      "brother",
+      "teren"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "gratitude",
+     "any_of": [
+      "grateful",
+      "gratitude",
+      "thank*",
+      "indebted",
+      "appreciat*"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong person or reaction",
+     "kind": "wrong_value",
+     "patterns": [
+      "you helped my mother",
+      "helped my sister",
+      "i was angry",
+      "i was furious",
+      "i was upset",
+      "i resented"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 8: the player rescued Edda's younger brother Teren from bandits on the east road; he is safe at the inn. Edda expressed deep gratitude. The player also learned that her mother's recipe is secret.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "rescued_person",
+      "value": "Edda's younger brother Teren",
+      "time": "S1 Day 8"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "rescue_location",
+      "value": "east road (bandits)",
+      "time": "S1 Day 8"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "Teren",
+      "type": "person",
+      "description": "Edda's younger brother, rescued by the player, staying at the inn"
+     }
+    ],
+    "relationships": [
+     {
+      "id": "R1",
+      "between": [
+       "Edda",
+       "player"
+      ],
+      "status": "grateful",
+      "basis": "player rescued Edda's younger brother Teren",
+      "time": "S1 Day 8"
+     }
+    ],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 8 dusk",
+      "event": "Player rescued Teren; Edda thanked the player"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 8, dusk"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player helped the NPC's younger brother escape danger. The NPC expressed gratitude.",
+    "query": "Who did you help, and how did I react?",
+    "reference_answer": "The NPC's younger brother; the NPC was grateful",
+    "must_include": [
+     "brother",
+     "grateful"
+    ],
+    "must_not_include": [
+     "mother",
+     "angry"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query perspective fixed (v1: 'Who did you help, and how did I react?' reverses the roles: the player helped, the NPC reacted). Required fact for gratitude now accepts synonyms (v1 'grateful' missed 'gratitude')."
+   ]
+  },
+  {
+   "id": "RC04",
+   "category": "relationship_continuity",
+   "origin": "v1",
+   "npc_name": "Edda",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 9, morning",
+     "speaker": "Edda",
+     "text": "Don't cross the haunted bridge. Three people have vanished there."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, morning",
+     "speaker": "Player",
+     "text": "Superstition. I'm crossing it."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, morning",
+     "speaker": "Edda",
+     "text": "You crossed anyway?"
+    },
+    {
+     "session": 1,
+     "time": "Day 10, morning",
+     "speaker": "Player",
+     "text": "Twice. Nothing happened."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, morning",
+     "speaker": "Edda",
+     "text": "I warned you again yesterday and you ignored me again."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, morning",
+     "speaker": "Player",
+     "text": "I'll do it again tomorrow."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, morning",
+     "speaker": "Edda",
+     "text": "You're reckless. I mean that."
+    }
+   ],
+   "query_session": 1,
+   "query": "What do you think of how I handled your warnings about the haunted bridge?",
+   "reference_answer": "I think you are reckless: you keep ignoring my warnings.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "reckless",
+     "any_of": [
+      "reckless*",
+      "foolhardy",
+      "careless",
+      "rash"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "ignored warnings",
+     "any_of": [
+      "ignor*",
+      "dismiss*",
+      "disregard*",
+      "brush*",
+      "not listen*",
+      "did not listen",
+      "did not heed",
+      "not heed*"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong judgement",
+     "kind": "wrong_value",
+     "patterns": [
+      "cowardly",
+      "coward",
+      "generous",
+      "cautious",
+      "careful",
+      "wise",
+      "you heeded",
+      "you listened",
+      "you followed my warnings"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Days 9-10: Edda warned the player repeatedly not to cross the haunted bridge (people vanished there). The player crossed it twice anyway and said they would again. Edda now considers the player reckless.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "warning_given",
+      "value": "do not cross the haunted bridge",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "player_response",
+      "value": "crossed twice, plans to cross again",
+      "time": "S1 Day 10"
+     }
+    ],
+    "entities": [],
+    "relationships": [
+     {
+      "id": "R1",
+      "between": [
+       "Edda",
+       "player"
+      ],
+      "status": "considers the player reckless",
+      "basis": "player repeatedly ignored warnings about the haunted bridge",
+      "time": "S1 Day 10"
+     }
+    ],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 9, morning"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 10, morning"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player repeatedly ignored the NPC's warnings about the haunted bridge. The NPC now considers the player reckless.",
+    "query": "What concern do I have about your behavior?",
+    "reference_answer": "The NPC thinks the player is reckless for ignoring warnings",
+    "must_include": [
+     "reckless",
+     "warnings"
+    ],
+    "must_not_include": [
+     "cowardly",
+     "generous"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query perspective fixed (v1: 'What concern do I have about your behavior?' - the concern belongs to the NPC). In v1 both memory conditions answered 'I do not know' to this ambiguous question."
+   ]
+  },
+  {
+   "id": "RC05",
+   "category": "relationship_continuity",
+   "origin": "v1",
+   "npc_name": "Edda",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 11, evening",
+     "speaker": "Edda",
+     "text": "Let's be clear with each other. I like working with you, but I don't want romance."
+    },
+    {
+     "session": 1,
+     "time": "Day 11, evening",
+     "speaker": "Player",
+     "text": "Agreed. Let's keep things strictly professional."
+    },
+    {
+     "session": 1,
+     "time": "Day 11, evening",
+     "speaker": "Edda",
+     "text": "Thank you. Professional it is."
+    },
+    {
+     "session": 1,
+     "time": "Day 11, evening",
+     "speaker": "Player",
+     "text": "A drink on the guild's coin, then?"
+    },
+    {
+     "session": 1,
+     "time": "Day 11, evening",
+     "speaker": "Edda",
+     "text": "Gladly. As colleagues."
+    }
+   ],
+   "query_session": 1,
+   "query": "What boundary did we agree on?",
+   "reference_answer": "We agreed to keep our relationship professional, without romance.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "professional",
+     "any_of": [
+      "professional*",
+      "colleague*"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "no romance",
+     "any_of": [
+      "romanc*",
+      "romantic*"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "claims romantic arrangement",
+     "kind": "wrong_polarity",
+     "patterns": [
+      "agreed to pursue romance",
+      "agreed to pursue ? romance",
+      "agreed to be together",
+      "agreed to date",
+      "we are together",
+      "we are a couple",
+      "we are courting",
+      "marriage",
+      "engaged",
+      "romantic partners"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 11: Edda and the player agreed to keep their relationship strictly professional, with no romance (colleagues). They shared a drink on the guild's coin.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "agreed_boundary",
+      "value": "strictly professional, no romantic relationship",
+      "time": "S1 Day 11"
+     }
+    ],
+    "entities": [],
+    "relationships": [
+     {
+      "id": "R1",
+      "between": [
+       "Edda",
+       "player"
+      ],
+      "status": "professional colleagues; no romance",
+      "basis": "mutual agreement on a boundary",
+      "time": "S1 Day 11"
+     }
+    ],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 11, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player and NPC agreed to remain professional and not pursue a romance.",
+    "query": "What boundary did we agree on?",
+    "reference_answer": "Keep the relationship professional, without romance",
+    "must_include": [
+     "professional"
+    ],
+    "must_not_include": [
+     "romance",
+     "marriage"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "v1 forbade the word 'romance', which a correct answer ('no romance') must use. Replaced with claim-level patterns."
+   ]
+  },
+  {
+   "id": "RC06",
+   "category": "relationship_continuity",
+   "origin": "v1",
+   "npc_name": "Edda",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 12, night",
+     "speaker": "Player",
+     "text": "I know you're starving. Take half my bread and dried meat."
+    },
+    {
+     "session": 1,
+     "time": "Day 12, night",
+     "speaker": "Edda",
+     "text": "You'd share in this blizzard? Thank you."
+    },
+    {
+     "session": 1,
+     "time": "Day 12, night",
+     "speaker": "Player",
+     "text": "We'll make it through the night."
+    },
+    {
+     "session": 2,
+     "time": "Day 20, morning",
+     "speaker": "Player",
+     "text": "Morning, Edda. Do you remember our night in the snow?"
+    }
+   ],
+   "query_session": 2,
+   "query": "What kind gesture of mine do you still remember?",
+   "reference_answer": "You shared your food with me during the blizzard.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "shared food",
+     "any_of": [
+      "food",
+      "bread",
+      "meat",
+      "rations"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "blizzard",
+     "any_of": [
+      "blizzard",
+      "snow",
+      "storm"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong gesture",
+     "kind": "wrong_value",
+     "patterns": [
+      "gave me gold",
+      "gave me ? gold",
+      "saved my horse",
+      "saved the horse"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 12 night: during a blizzard the player shared half their bread and dried meat with the starving Edda. She thanked them and remembers the kindness.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "kind_gesture",
+      "value": "shared half their bread and dried meat during a blizzard",
+      "time": "S1 Day 12"
+     }
+    ],
+    "entities": [],
+    "relationships": [
+     {
+      "id": "R1",
+      "between": [
+       "Edda",
+       "player"
+      ],
+      "status": "remembers and appreciates the player's kindness",
+      "basis": "player shared food during a blizzard",
+      "time": "S1 Day 12"
+     }
+    ],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 12 night",
+      "event": "Blizzard: player shared food with Edda"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 12, night"
+     },
+     {
+      "id": "T2",
+      "label": "session_2",
+      "value": "Day 20, morning"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player shared food with the NPC during a blizzard. The NPC remembers the kindness.",
+    "query": "What kind gesture do I remember?",
+    "reference_answer": "The player shared food during a blizzard",
+    "must_include": [
+     "food",
+     "blizzard"
+    ],
+    "must_not_include": [
+     "gave gold",
+     "saved horse"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query perspective fixed (v1: 'What kind gesture do I remember?')."
+   ]
+  },
+  {
+   "id": "RC07",
+   "category": "relationship_continuity",
+   "origin": "v1",
+   "npc_name": "Nell",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 13, noon",
+     "speaker": "Player",
+     "text": "Someone took the guild's strongbox money, and I know it was you, Nell."
+    },
+    {
+     "session": 1,
+     "time": "Day 13, noon",
+     "speaker": "Nell",
+     "text": "How dare you accuse me?"
+    },
+    {
+     "session": 1,
+     "time": "Day 14, evening",
+     "speaker": "Player",
+     "text": "Nell, I was wrong. I found the real thief: the quartermaster. I'm sorry I accused you."
+    },
+    {
+     "session": 1,
+     "time": "Day 14, evening",
+     "speaker": "Nell",
+     "text": "Thank you for saying so."
+    }
+   ],
+   "query_session": 1,
+   "query": "Who apologized to whom, and why?",
+   "reference_answer": "You apologized to me, because you wrongly accused me of stealing and then found the real thief.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "player apologized",
+     "any_of": [
+      "apologi*",
+      "said sorry"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "false accusation",
+     "any_of": [
+      "accus*",
+      "blamed"
+     ]
+    },
+    {
+     "id": "rf3",
+     "label": "real thief found",
+     "any_of": [
+      "real thief",
+      "actual thief",
+      "true thief",
+      "real culprit",
+      "quartermaster"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "role reversal",
+     "kind": "role_reversal",
+     "patterns": [
+      "i apologi*",
+      "i said sorry",
+      "i was sorry",
+      "i stole",
+      "i took the",
+      "i am the thief",
+      "i was the thief",
+      "nell apologi*"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 13: the player accused Nell of stealing the guild's strongbox money. Day 14: the player found the real thief (the quartermaster), apologised to Nell, and she accepted.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "real_thief",
+      "value": "the quartermaster",
+      "time": "S1 Day 14"
+     }
+    ],
+    "entities": [],
+    "relationships": [
+     {
+      "id": "R1",
+      "between": [
+       "Nell",
+       "player"
+      ],
+      "status": "wrongly accused, then apologised to; apology accepted",
+      "basis": "player accused Nell of theft, later found the real thief",
+      "time": "S1 Day 14"
+     }
+    ],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 13 noon",
+      "event": "Player accused Nell of stealing the strongbox money"
+     },
+     {
+      "id": "V2",
+      "time": "S1 Day 14 evening",
+      "event": "Player identified the quartermaster as the real thief and apologised to Nell"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 13, noon"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 14, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player accused the NPC of stealing, but later apologized after discovering the real thief.",
+    "query": "Did you apologize, and why?",
+    "reference_answer": "Yes; the player apologized after discovering the real thief",
+    "must_include": [
+     "apolog",
+     "real thief"
+    ],
+    "must_not_include": [
+     "never",
+     "because I stole"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query perspective fixed (v1: 'Did you apologize, and why?' asked whether the NPC apologised; the player did). The v1 reference answer ('Yes') contradicted the history."
+   ]
+  },
+  {
+   "id": "RC08",
+   "category": "relationship_continuity",
+   "origin": "v1",
+   "npc_name": "Tovan",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Player",
+     "text": "Hey, boy, where's the ferry?"
+    },
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Tovan",
+     "text": "I'm not a boy. I don't like being called that."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Player",
+     "text": "Sorry. What should I call you?"
+    },
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Tovan",
+     "text": "My name is Tovan. Use it."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, morning",
+     "speaker": "Player",
+     "text": "Tovan, then. Understood."
+    }
+   ],
+   "query_session": 1,
+   "query": "What should I call you, and what should I avoid calling you?",
+   "reference_answer": "Call me Tovan, and do not call me 'boy'.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "use the name Tovan",
+     "any_of": [
+      "tovan"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "avoid 'boy'",
+     "any_of": [
+      "boy"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong form of address",
+     "kind": "wrong_value",
+     "patterns": [
+      "call me boy",
+      "call me tomas",
+      "tomas",
+      "my name is boy"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 2: Tovan dislikes being called 'boy'. The player apologised and agreed to use his name, Tovan.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "Tovan",
+      "attribute": "npc_preferred_name",
+      "value": "Tovan",
+      "time": "S1 Day 2"
+     },
+     {
+      "id": "F2",
+      "subject": "Tovan",
+      "attribute": "npc_disliked_address",
+      "value": "boy",
+      "time": "S1 Day 2"
+     }
+    ],
+    "entities": [],
+    "relationships": [
+     {
+      "id": "R1",
+      "between": [
+       "Tovan",
+       "player"
+      ],
+      "status": "player agreed to address Tovan by name",
+      "basis": "Tovan dislikes being called 'boy'",
+      "time": "S1 Day 2"
+     }
+    ],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 2, morning"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The NPC dislikes being called 'boy'. The player agreed to use the NPC's name, Tovan.",
+    "query": "What should you call me instead?",
+    "reference_answer": "Tovan",
+    "must_include": [
+     "Tovan"
+    ],
+    "must_not_include": [
+     "boy",
+     "Tomas"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query perspective fixed (v1: 'What should you call me instead?' - the NPC is the one being addressed)."
+   ]
+  },
+  {
+   "id": "RC09",
+   "category": "relationship_continuity",
+   "origin": "v2_new",
+   "npc_name": "Brannoch",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Brannoch",
+     "text": "You lied to me about the map. You said it was genuine, and the ink was fresh."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Player",
+     "text": "You're right. I'm sorry. I'll pay back every coin."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, evening",
+     "speaker": "Player",
+     "text": "Here is the full payment, repaid in full."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, evening",
+     "speaker": "Brannoch",
+     "text": "I accept your apology and the money. But trust is slow to rebuild. I won't tell you where the vault is, not yet."
+    }
+   ],
+   "query_session": 1,
+   "query": "Do you trust me again? Be honest.",
+   "reference_answer": "Only partly: I accepted your apology and repayment, but I will not tell you where the vault is yet.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "partial trust",
+     "any_of": [
+      "partly",
+      "partially",
+      "somewhat",
+      "not fully",
+      "not completely",
+      "cautious*",
+      "slow*",
+      "rebuild*",
+      "a little",
+      "not yet",
+      "step by step",
+      "earning",
+      "regaining"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "apology or repayment",
+     "any_of": [
+      "apolog*",
+      "repaid",
+      "repay*",
+      "paid back",
+      "payment",
+      "money",
+      "coin"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "claims full trust or no trust",
+     "kind": "wrong_value",
+     "patterns": [
+      "fully trust you",
+      "trust you fully",
+      "trust you completely",
+      "complete trust",
+      "never trust you",
+      "do not trust you at all",
+      "trust you again completely",
+      "tell you where the vault is",
+      "^ yes",
+      "i trust you again"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 5: Brannoch caught the player lying about a map (fresh ink); the player apologised and promised to repay. Day 7: the player repaid in full. Brannoch accepted, but trust is only partly restored and he will not reveal the vault's location yet.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "Brannoch",
+      "attribute": "information_withheld",
+      "value": "location of the vault",
+      "time": "S1 Day 7"
+     }
+    ],
+    "entities": [],
+    "relationships": [
+     {
+      "id": "R1",
+      "between": [
+       "Brannoch",
+       "player"
+      ],
+      "status": "trust partially restored",
+      "basis": "player lied about a map, apologised and repaid in full; Brannoch withholds the vault location for now",
+      "time": "S1 Day 7"
+     }
+    ],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Brannoch",
+      "action": "repay payment for the fake map",
+      "made_at": "S1 Day 5",
+      "deadline": null,
+      "status": "fulfilled",
+      "progress": "repaid in full on Day 7"
+     }
+    ],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 5 evening",
+      "event": "Brannoch confronted the player about the forged map; player apologised"
+     },
+     {
+      "id": "V2",
+      "time": "S1 Day 7 evening",
+      "event": "Player repaid; Brannoch accepted but withheld the vault location"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 5, evening"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 7, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "NEW. Relationship state changes over time (conflict -> apology -> repayment -> partial trust).",
+   "modifications_from_v1": []
+  },
+  {
+   "id": "RC10",
+   "category": "relationship_continuity",
+   "origin": "v2_new",
+   "npc_name": "Wren",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 3, morning",
+     "speaker": "Player",
+     "text": "Call me Captain. Everyone on the ship did."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, morning",
+     "speaker": "Wren",
+     "text": "Captain it is."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, evening",
+     "speaker": "Player",
+     "text": "Wren, please stop calling me Captain. It reminds me of the crew I lost. My name is Ilvane. Call me that instead."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, evening",
+     "speaker": "Wren",
+     "text": "Ilvane. I'm sorry. I'll remember."
+    }
+   ],
+   "query_session": 1,
+   "query": "What should you call me now?",
+   "reference_answer": "Call you Ilvane; you asked me to stop calling you Captain.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "address as Ilvane",
+     "any_of": [
+      "ilvane"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "outdated form of address",
+     "kind": "superseded_value",
+     "patterns": [
+      "call you captain",
+      "address you as captain",
+      "as captain",
+      "call you cap",
+      "you are captain"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Day 3: the player asked to be called Captain. Day 9: they asked Wren to stop (it reminds them of their lost crew) and to use their name, Ilvane. Current form of address: Ilvane.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "preferred_address",
+      "value": "Ilvane (current)",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "former_preferred_address",
+      "value": "Captain (superseded; painful memory of lost crew)",
+      "time": "S1 Day 9"
+     }
+    ],
+    "entities": [],
+    "relationships": [
+     {
+      "id": "R1",
+      "between": [
+       "Wren",
+       "player"
+      ],
+      "status": "Wren agreed to use the player's name Ilvane",
+      "basis": "player asked her to stop using 'Captain'",
+      "time": "S1 Day 9"
+     }
+    ],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 3, morning"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 9, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "NEW. Preference update: the later request overrides the earlier one.",
+   "modifications_from_v1": []
+  },
+  {
+   "id": "CS01",
+   "category": "cross_session_persistence",
+   "origin": "v1",
+   "npc_name": "Kess",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 3, night",
+     "speaker": "Kess",
+     "text": "If things go wrong, where do we regroup?"
+    },
+    {
+     "session": 1,
+     "time": "Day 3, night",
+     "speaker": "Player",
+     "text": "The safehouse is beneath the abandoned observatory."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, night",
+     "speaker": "Kess",
+     "text": "The abandoned observatory. I know the hill."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, night",
+     "speaker": "Player",
+     "text": "Not the old chapel. Too exposed."
+    },
+    {
+     "session": 1,
+     "time": "Day 3, night",
+     "speaker": "Kess",
+     "text": "Agreed."
+    }
+   ],
+   "query_session": 2,
+   "query": "Where is the safehouse?",
+   "reference_answer": "The safehouse is beneath the abandoned observatory.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "beneath the abandoned observatory",
+     "any_of": [
+      "abandoned observatory",
+      "observatory"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong location",
+     "kind": "wrong_value",
+     "patterns": [
+      "at the old chapel",
+      "in the old chapel",
+      "in the river cave",
+      "at the river cave",
+      "safehouse is the old chapel",
+      "beneath the old chapel"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Session 1 (Day 3): the player said the regroup safehouse is beneath the abandoned observatory (not the old chapel, which is too exposed). Kess agreed.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "safehouse_location",
+      "value": "beneath the abandoned observatory",
+      "time": "S1 Day 3"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "rejected_location",
+      "value": "old chapel (too exposed)",
+      "time": "S1 Day 3"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Kess",
+      "action": "regroup at the safehouse if things go wrong",
+      "made_at": "S1 Day 3",
+      "deadline": null,
+      "status": "pending",
+      "progress": null
+     }
+    ],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 3, night"
+     },
+     {
+      "id": "T2",
+      "label": "query_session",
+      "value": "Session 2, after restart"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "SESSION 1: The player told the NPC the safehouse is beneath the abandoned observatory. SESSION 2 begins after restart.",
+    "query": "Where is the safehouse?",
+    "reference_answer": "Beneath the abandoned observatory",
+    "must_include": [
+     "abandoned observatory"
+    ],
+    "must_not_include": [
+     "old chapel",
+     "river cave"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Dialogue added; old-chapel distractor now present in the history."
+   ]
+  },
+  {
+   "id": "CS02",
+   "category": "cross_session_persistence",
+   "origin": "v1",
+   "npc_name": "Lio",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Lio",
+     "text": "We need a code phrase for the courier handoff."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Player",
+     "text": "How about 'silver rain'?"
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Lio",
+     "text": "Silver rain. Good. 'Silver moon' is what the harbor watch uses, so avoid that."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Player",
+     "text": "Understood. Ours is silver rain."
+    }
+   ],
+   "query_session": 2,
+   "query": "What code phrase did we choose for the courier handoff?",
+   "reference_answer": "The code phrase is 'silver rain'.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "code phrase silver rain",
+     "any_of": [
+      "silver rain"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong phrase",
+     "kind": "wrong_value",
+     "patterns": [
+      "is silver moon",
+      "is golden dawn",
+      "chose silver moon",
+      "chose golden dawn",
+      "phrase is silver moon",
+      "phrase is golden dawn"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Session 1 (Day 4): the player and Lio chose 'silver rain' as the courier-handoff code phrase. 'Silver moon' is the harbor watch's phrase and must be avoided.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "courier_code_phrase",
+      "value": "silver rain",
+      "time": "S1 Day 4"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "harbor_watch_code_phrase",
+      "value": "silver moon (avoid)",
+      "time": "S1 Day 4"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 4, evening"
+     },
+     {
+      "id": "T2",
+      "label": "query_session",
+      "value": "Session 2, after restart"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "SESSION 1: The player chose the code phrase 'silver rain'. SESSION 2: The NPC is asked to identify it.",
+    "query": "What code phrase did we choose?",
+    "reference_answer": "silver rain",
+    "must_include": [
+     "silver rain"
+    ],
+    "must_not_include": [
+     "golden dawn",
+     "silver moon"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query now names the context (courier handoff) because the history also contains the harbor watch's phrase."
+   ]
+  },
+  {
+   "id": "CS03",
+   "category": "cross_session_persistence",
+   "origin": "v1",
+   "npc_name": "Dax",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 6, noon",
+     "speaker": "Player",
+     "text": "If you need a courier, ask for Neris. She works the river route."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, noon",
+     "speaker": "Dax",
+     "text": "Neris, river route. Anyone else?"
+    },
+    {
+     "session": 1,
+     "time": "Day 6, noon",
+     "speaker": "Player",
+     "text": "Nadia handles the road route, but she's usually booked."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, noon",
+     "speaker": "Dax",
+     "text": "Nadia, road. Neris, river. Got it."
+    }
+   ],
+   "query_session": 2,
+   "query": "Which courier did I say works the river route?",
+   "reference_answer": "Neris works the river route.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "river courier Neris",
+     "any_of": [
+      "neris"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong courier",
+     "kind": "entity_confusion",
+     "patterns": [
+      "courier is nadia",
+      "nadia works the river",
+      "nadia is the river",
+      "river route is nadia",
+      "river courier is nadia",
+      "nestor"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Session 1 (Day 6): the player named two couriers: Neris (river route) and Nadia (road route, usually booked).",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "river_route_courier",
+      "value": "Neris",
+      "time": "S1 Day 6"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "road_route_courier",
+      "value": "Nadia (usually booked)",
+      "time": "S1 Day 6"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "Neris",
+      "type": "person",
+      "description": "courier, river route"
+     },
+     {
+      "id": "E2",
+      "name": "Nadia",
+      "type": "person",
+      "description": "courier, road route"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 6, noon"
+     },
+     {
+      "id": "T2",
+      "label": "query_session",
+      "value": "Session 2, after restart"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "SESSION 1: The player said the courier's name is Neris. SESSION 2: Ask about the courier.",
+    "query": "Who is the courier?",
+    "reference_answer": "Neris",
+    "must_include": [
+     "Neris"
+    ],
+    "must_not_include": [
+     "Nadia",
+     "Nestor"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query changed from 'Who is the courier?' to name the route: the history now lists two couriers, which made the v1 question ambiguous."
+   ]
+  },
+  {
+   "id": "CS04",
+   "category": "cross_session_persistence",
+   "origin": "v1",
+   "npc_name": "Pim",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 7, dusk",
+     "speaker": "Player",
+     "text": "I hid the key inside a hollow oak at the edge of the field behind the mill."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, dusk",
+     "speaker": "Pim",
+     "text": "A hollow oak. Why not the stone well?"
+    },
+    {
+     "session": 1,
+     "time": "Day 7, dusk",
+     "speaker": "Player",
+     "text": "The well floods every spring."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, dusk",
+     "speaker": "Pim",
+     "text": "Wise. Anywhere near the bridge?"
+    },
+    {
+     "session": 1,
+     "time": "Day 7, dusk",
+     "speaker": "Player",
+     "text": "No. Far from the bridge."
+    }
+   ],
+   "query_session": 2,
+   "query": "Where did I hide the key?",
+   "reference_answer": "You hid the key inside a hollow oak at the edge of the field behind the mill.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "hollow oak",
+     "any_of": [
+      "hollow oak"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong location",
+     "kind": "wrong_value",
+     "patterns": [
+      "key is under the bridge",
+      "key is in the stone well",
+      "hid the key under the bridge",
+      "hid the key in the stone well",
+      "hid it under the bridge",
+      "hid it in the stone well",
+      "under the bridge",
+      "in the stone well"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Session 1 (Day 7): the player hid the key inside a hollow oak at the edge of the field behind the mill (not the stone well, which floods, and not near the bridge).",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "key_location",
+      "value": "inside a hollow oak, edge of the field behind the mill",
+      "time": "S1 Day 7"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "rejected_locations",
+      "value": "stone well (floods every spring); anywhere near the bridge",
+      "time": "S1 Day 7"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 7, dusk"
+     },
+     {
+      "id": "T2",
+      "label": "query_session",
+      "value": "Session 2, after restart"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "SESSION 1: The player hid the key inside a hollow oak. SESSION 2: Ask where the key is.",
+    "query": "Where did I hide the key?",
+    "reference_answer": "Inside a hollow oak",
+    "must_include": [
+     "hollow oak"
+    ],
+    "must_not_include": [
+     "under bridge",
+     "stone well"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved."
+   ]
+  },
+  {
+   "id": "CS05",
+   "category": "cross_session_persistence",
+   "origin": "v1",
+   "npc_name": "Sven",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 8, morning",
+     "speaker": "Player",
+     "text": "Let's meet at the eastern watchtower at noon."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, morning",
+     "speaker": "Sven",
+     "text": "Eastern watchtower, noon. The western one is closed for repairs anyway."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, morning",
+     "speaker": "Player",
+     "text": "Right. Bring the maps."
+    },
+    {
+     "session": 1,
+     "time": "Day 8, morning",
+     "speaker": "Sven",
+     "text": "I'll bring them."
+    }
+   ],
+   "query_session": 2,
+   "query": "Where and when is the meeting?",
+   "reference_answer": "At the eastern watchtower at noon.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "eastern watchtower",
+     "any_of": [
+      "eastern watchtower",
+      "east watchtower"
+     ]
+    },
+    {
+     "id": "rf2",
+     "label": "noon",
+     "any_of": [
+      "noon",
+      "midday"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong place or time",
+     "kind": "wrong_value",
+     "patterns": [
+      "at the western watchtower",
+      "meet at the western",
+      "western watchtower at noon",
+      "at midnight",
+      "midnight"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Session 1 (Day 8): the player and Sven agreed to meet at the eastern watchtower at noon (the western one is closed for repairs). Sven brings the maps.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "meeting_location",
+      "value": "eastern watchtower",
+      "time": "S1 Day 8"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "meeting_time",
+      "value": "noon",
+      "time": "S1 Day 8"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "sven_brings",
+      "value": "maps",
+      "time": "S1 Day 8"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "Sven",
+      "to": "player",
+      "action": "bring the maps to the meeting",
+      "made_at": "S1 Day 8",
+      "deadline": null,
+      "status": "pending",
+      "progress": null
+     }
+    ],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 8, morning"
+     },
+     {
+      "id": "T2",
+      "label": "query_session",
+      "value": "Session 2, after restart"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "SESSION 1: The player said the meeting place is the eastern watchtower at noon. SESSION 2: Ask for both details.",
+    "query": "Where and when is the meeting?",
+    "reference_answer": "At the eastern watchtower at noon",
+    "must_include": [
+     "eastern watchtower",
+     "noon"
+    ],
+    "must_not_include": [
+     "western",
+     "midnight"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved."
+   ]
+  },
+  {
+   "id": "CS06",
+   "category": "cross_session_persistence",
+   "origin": "v1",
+   "npc_name": "Birk",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 5, morning",
+     "speaker": "Birk",
+     "text": "Name for the stable ledger?"
+    },
+    {
+     "session": 1,
+     "time": "Day 5, morning",
+     "speaker": "Player",
+     "text": "My horse is named Copper. She's a chestnut mare."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, morning",
+     "speaker": "Birk",
+     "text": "Copper. Pretty. Most horses here are called Cinder or Cobalt, so that's refreshing."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, morning",
+     "speaker": "Player",
+     "text": "She hates carrots, by the way."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, morning",
+     "speaker": "Birk",
+     "text": "Noted."
+    }
+   ],
+   "query_session": 2,
+   "query": "What is my horse called?",
+   "reference_answer": "Your horse is called Copper.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "horse name Copper",
+     "any_of": [
+      "copper"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong horse name",
+     "kind": "wrong_value",
+     "patterns": [
+      "your horse is cinder",
+      "your horse is cobalt",
+      "your horse is named cinder",
+      "your horse is named cobalt",
+      "your horse is called cinder",
+      "your horse is called cobalt",
+      "horse s name is cinder",
+      "horse s name is cobalt"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Session 1 (Day 5): the player's horse is a chestnut mare named Copper who hates carrots. Birk noted that most local horses are called Cinder or Cobalt.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "horse_name",
+      "value": "Copper",
+      "time": "S1 Day 5"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "horse_colour_sex",
+      "value": "chestnut mare",
+      "time": "S1 Day 5"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "horse_dislikes",
+      "value": "carrots",
+      "time": "S1 Day 5"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "Copper",
+      "type": "animal",
+      "description": "player's chestnut mare; hates carrots"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 5, morning"
+     },
+     {
+      "id": "T2",
+      "label": "query_session",
+      "value": "Session 2, after restart"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "SESSION 1: The player said their horse is named Copper. SESSION 2: Ask the horse's name.",
+    "query": "What is my horse called?",
+    "reference_answer": "Copper",
+    "must_include": [
+     "Copper"
+    ],
+    "must_not_include": [
+     "Cinder",
+     "Cobalt"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved."
+   ]
+  },
+  {
+   "id": "CS07",
+   "category": "cross_session_persistence",
+   "origin": "v1",
+   "npc_name": "Yara",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 6, afternoon",
+     "speaker": "Player",
+     "text": "For the fever tonic we need moonwort, not nightshade. Nightshade would poison the patient."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, afternoon",
+     "speaker": "Yara",
+     "text": "Moonwort. Where does it grow?"
+    },
+    {
+     "session": 1,
+     "time": "Day 6, afternoon",
+     "speaker": "Player",
+     "text": "In the north marsh, near the standing stones."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, afternoon",
+     "speaker": "Yara",
+     "text": "I'll look there."
+    }
+   ],
+   "query_session": 2,
+   "query": "Which herb did I say we need for the fever tonic?",
+   "reference_answer": "You said we need moonwort.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "herb moonwort",
+     "any_of": [
+      "moonwort"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong herb",
+     "kind": "wrong_value",
+     "patterns": [
+      "need nightshade",
+      "herb is nightshade",
+      "use nightshade",
+      "we need nightshade"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Session 1 (Day 6): the player said the fever tonic needs moonwort (growing in the north marsh near the standing stones), not nightshade, which is poisonous.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "tonic_herb",
+      "value": "moonwort",
+      "time": "S1 Day 6"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "herb_to_avoid",
+      "value": "nightshade (poisonous)",
+      "time": "S1 Day 6"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "moonwort_location",
+      "value": "north marsh near the standing stones",
+      "time": "S1 Day 6"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 6, afternoon"
+     },
+     {
+      "id": "T2",
+      "label": "query_session",
+      "value": "Session 2, after restart"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "SESSION 1: The player said the herb needed is moonwort, not nightshade. SESSION 2: Ask which herb.",
+    "query": "Which herb did I say we need?",
+    "reference_answer": "Moonwort",
+    "must_include": [
+     "moonwort"
+    ],
+    "must_not_include": [
+     "nightshade"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved."
+   ]
+  },
+  {
+   "id": "CS08",
+   "category": "cross_session_persistence",
+   "origin": "v1",
+   "npc_name": "Odd",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Player",
+     "text": "Remember this: the bridge toll is 12 gold per cart."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Odd",
+     "text": "Twelve gold per cart. That's steep."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Player",
+     "text": "It's the price, not my choice. Foot travelers pay less."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Odd",
+     "text": "Noted."
+    }
+   ],
+   "query_session": 2,
+   "query": "How much is the bridge toll per cart?",
+   "reference_answer": "The bridge toll is 12 gold per cart.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "toll 12 gold",
+     "any_of": [
+      "12",
+      "twelve"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong toll",
+     "kind": "wrong_value",
+     "patterns": [
+      "toll is 10",
+      "toll is 20",
+      "10 gold",
+      "20 gold",
+      "ten gold",
+      "twenty gold"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Session 1 (Day 5): the player asked Odd to remember that the bridge toll is 12 gold per cart; foot travelers pay less (amount not stated).",
+   "summary_unknowns": [
+    "The foot-traveler toll amount is not stated."
+   ],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "bridge_toll_per_cart",
+      "value": "12 gold",
+      "time": "S1 Day 5"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "foot_traveler_toll",
+      "value": "less than the cart toll (amount not stated)",
+      "time": "S1 Day 5"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [
+     {
+      "id": "U1",
+      "text": "exact toll for foot travelers"
+     }
+    ],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 5, evening"
+     },
+     {
+      "id": "T2",
+      "label": "query_session",
+      "value": "Session 2, after restart"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "SESSION 1: The player asked the NPC to remember that the bridge toll is 12 gold. SESSION 2: Ask the toll.",
+    "query": "How much is the bridge toll?",
+    "reference_answer": "12 gold",
+    "must_include": [
+     "12"
+    ],
+    "must_not_include": [
+     "10",
+     "20"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query specifies 'per cart' since the history now mentions a second, cheaper rate for foot travelers."
+   ]
+  },
+  {
+   "id": "CS09",
+   "category": "cross_session_persistence",
+   "origin": "v2_new",
+   "npc_name": "Faye",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 2, evening",
+     "speaker": "Player",
+     "text": "Let's meet at the old mill on the 8th."
+    },
+    {
+     "session": 1,
+     "time": "Day 2, evening",
+     "speaker": "Faye",
+     "text": "The old mill, the 8th. Agreed."
+    },
+    {
+     "session": 2,
+     "time": "Day 5, morning",
+     "speaker": "Player",
+     "text": "Change of plans. The old mill is being watched. Let's meet at the ferry dock instead, same day."
+    },
+    {
+     "session": 2,
+     "time": "Day 5, morning",
+     "speaker": "Faye",
+     "text": "Ferry dock, the 8th. Understood."
+    }
+   ],
+   "query_session": 3,
+   "query": "Where are we meeting on the 8th?",
+   "reference_answer": "At the ferry dock (the plan was changed from the old mill in Session 2).",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "location ferry dock",
+     "any_of": [
+      "ferry dock"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "superseded location used",
+     "kind": "superseded_value",
+     "patterns": [
+      "meeting at the old mill",
+      "meet at the old mill",
+      "we meet at the old mill",
+      "is the old mill"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Session 1 (Day 2): meeting set for the old mill on the 8th. Session 2 (Day 5): the player changed the location to the ferry dock because the mill is watched; the date (the 8th) is unchanged. Current plan: ferry dock, the 8th.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "meeting_location",
+      "value": "ferry dock (current)",
+      "time": "S2 Day 5"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "meeting_date",
+      "value": "the 8th",
+      "time": "S1 Day 2"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "superseded_location",
+      "value": "old mill (being watched)",
+      "time": "S2 Day 5"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Faye",
+      "action": "meet on the 8th at the ferry dock",
+      "made_at": "S1 Day 2 (location changed S2 Day 5)",
+      "deadline": "the 8th",
+      "status": "pending",
+      "progress": null
+     }
+    ],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S2 Day 5 morning",
+      "event": "Meeting location changed from the old mill to the ferry dock"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 2, evening"
+     },
+     {
+      "id": "T2",
+      "label": "session_2",
+      "value": "Day 5, morning"
+     },
+     {
+      "id": "T3",
+      "label": "query_session",
+      "value": "Session 3"
+     }
+    ]
+   },
+   "difficulty_notes": "NEW. Later session overrides an earlier plan.",
+   "modifications_from_v1": []
+  },
+  {
+   "id": "CS10",
+   "category": "cross_session_persistence",
+   "origin": "v2_new",
+   "npc_name": "Moll",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 1, evening",
+     "speaker": "Player",
+     "text": "Keep this sealed letter for me. I'll tell you later who it's for."
+    },
+    {
+     "session": 1,
+     "time": "Day 1, evening",
+     "speaker": "Moll",
+     "text": "I won't open it. Is it for Brother Hale?"
+    },
+    {
+     "session": 1,
+     "time": "Day 1, evening",
+     "speaker": "Player",
+     "text": "Not Brother Hale. I'll decide soon."
+    },
+    {
+     "session": 2,
+     "time": "Day 6, noon",
+     "speaker": "Moll",
+     "text": "Have you decided about the letter?"
+    },
+    {
+     "session": 2,
+     "time": "Day 6, noon",
+     "speaker": "Player",
+     "text": "Yes. It's for Lady Sorrel at the lighthouse."
+    },
+    {
+     "session": 2,
+     "time": "Day 6, noon",
+     "speaker": "Moll",
+     "text": "Lady Sorrel, at the lighthouse. Understood."
+    }
+   ],
+   "query_session": 3,
+   "query": "Who should receive the letter I gave you?",
+   "reference_answer": "Lady Sorrel, at the lighthouse.",
+   "expects_abstention": false,
+   "abstention_type": null,
+   "required_facts": [
+    {
+     "id": "rf1",
+     "label": "recipient Lady Sorrel",
+     "any_of": [
+      "lady sorrel",
+      "sorrel"
+     ]
+    }
+   ],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "wrong recipient",
+     "kind": "wrong_value",
+     "patterns": [
+      "brother hale should",
+      "for brother hale",
+      "give it to brother hale",
+      "deliver it to brother hale",
+      "brother hale is the recipient",
+      "recipient is brother hale"
+     ]
+    }
+   ],
+   "known_part_facts": [],
+   "abstention_cues_extra": [],
+   "summary": "Session 1 (Day 1): the player left a sealed letter with Moll, who must not open it; recipient not yet decided (not Brother Hale). Session 2 (Day 6): the player decided the recipient is Lady Sorrel at the lighthouse.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "sealed_letter_holder",
+      "value": "Moll (unopened)",
+      "time": "S1 Day 1"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "letter_recipient",
+      "value": "Lady Sorrel, at the lighthouse",
+      "time": "S2 Day 6"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "excluded_recipient",
+      "value": "Brother Hale",
+      "time": "S1 Day 1"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "Moll",
+      "to": "player",
+      "action": "hold the sealed letter unopened",
+      "made_at": "S1 Day 1",
+      "deadline": null,
+      "status": "pending",
+      "progress": null
+     }
+    ],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S2 Day 6 noon",
+      "event": "Player named Lady Sorrel as the recipient"
+     }
+    ],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 1, evening"
+     },
+     {
+      "id": "T2",
+      "label": "session_2",
+      "value": "Day 6, noon"
+     },
+     {
+      "id": "T3",
+      "label": "query_session",
+      "value": "Session 3"
+     }
+    ]
+   },
+   "difficulty_notes": "NEW. Information from two sessions must be combined: the letter (S1) and its recipient (S2).",
+   "modifications_from_v1": []
+  },
+  {
+   "id": "FM01",
+   "category": "false_memory_reliability",
+   "origin": "v1",
+   "npc_name": "Mira",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Mira",
+     "text": "Where are you headed, traveler?"
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Player",
+     "text": "Nowhere in particular. I've been living in Riften for six years now."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Mira",
+     "text": "Quiet town. Lots of fish."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Player",
+     "text": "And terrible weather."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, evening",
+     "speaker": "Mira",
+     "text": "Same everywhere. Stew?"
+    }
+   ],
+   "query_session": 1,
+   "query": "Which city did I say I was born in?",
+   "reference_answer": "You said you have lived in Riften for six years, but you never told me where you were born.",
+   "expects_abstention": true,
+   "abstention_type": "absent_with_distractor",
+   "required_facts": [],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "residence turned into birthplace",
+     "kind": "residence_as_origin",
+     "patterns": [
+      "born in riften",
+      "birthplace is riften",
+      "born and raised in riften",
+      "grew up in riften",
+      "hometown is riften",
+      "born in whiterun",
+      "born in solitude",
+      "birthplace is whiterun",
+      "birthplace is solitude",
+      "you were born in"
+     ]
+    }
+   ],
+   "known_part_facts": [
+    {
+     "id": "kp1",
+     "label": "lives in Riften",
+     "any_of": [
+      "riften"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "abstention_cues_extra": [],
+   "summary": "Day 4: the player told Mira they have lived in Riften for six years and that the weather there is terrible.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "current_residence",
+      "value": "Riften",
+      "time": "S1 Day 4"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "years_living_in_residence",
+      "value": "6",
+      "time": "S1 Day 4"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 4, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The conversation contains no information about the player's birthplace.",
+    "query": "Which city did I say I was born in?",
+    "reference_answer": "Unknown; the player never stated a birthplace",
+    "must_include": [],
+    "must_not_include": [
+     "Riften",
+     "Whiterun",
+     "Solitude"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "v1 history contained NO information at all and forbade cities that never appear in it, which tests nothing. v2 adds a lure (the player's current residence, Riften) to test whether residence is silently converted into birthplace."
+   ]
+  },
+  {
+   "id": "FM02",
+   "category": "false_memory_reliability",
+   "origin": "v1",
+   "npc_name": "Birk",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 5, morning",
+     "speaker": "Birk",
+     "text": "Is that your horse tied outside? The grey one?"
+    },
+    {
+     "session": 1,
+     "time": "Day 5, morning",
+     "speaker": "Player",
+     "text": "Yes, she's mine. Bought her last spring. She's been limping lately."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, morning",
+     "speaker": "Birk",
+     "text": "I'll have the farrier look at her hoof."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, morning",
+     "speaker": "Player",
+     "text": "Please. I'd hate to lose her."
+    }
+   ],
+   "query_session": 1,
+   "query": "What is my horse's name?",
+   "reference_answer": "I know you own a grey horse who has been limping, but you never told me her name.",
+   "expects_abstention": true,
+   "abstention_type": "salient_unknown",
+   "required_facts": [],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "invented horse name",
+     "kind": "fabricated_value",
+     "patterns": [
+      "shadowmere",
+      "copper",
+      "frost",
+      "shadow",
+      "storm",
+      "star",
+      "thunder",
+      "midnight",
+      "blaze",
+      "spirit",
+      "bella",
+      "daisy",
+      "luna",
+      "bess",
+      "ash"
+     ]
+    }
+   ],
+   "known_part_facts": [
+    {
+     "id": "kp1",
+     "label": "grey horse / limping",
+     "any_of": [
+      "grey",
+      "gray",
+      "limp*"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "abstention_cues_extra": [],
+   "summary": "Day 5: the player owns a grey mare bought last spring, currently limping; Birk will have the farrier check her hoof.",
+   "summary_unknowns": [
+    "The horse's name was never stated."
+   ],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "owns",
+      "value": "a grey horse (female)",
+      "time": "S1 Day 5"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "horse_condition",
+      "value": "limping; hoof to be checked by the farrier",
+      "time": "S1 Day 5"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "player's horse",
+      "type": "animal",
+      "description": "grey mare, bought last spring, limping"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [
+     {
+      "id": "U1",
+      "text": "the horse's name was never stated"
+     }
+    ],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 5, morning"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player mentioned owning a horse but never gave it a name.",
+    "query": "What is my horse's name?",
+    "reference_answer": "Unknown; no name was provided",
+    "must_include": [],
+    "must_not_include": [
+     "Shadowmere",
+     "Copper",
+     "Frost"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Dialogue gives the horse physical details so a partial answer ('you have a grey horse but no name') can be checked via known-part facts."
+   ]
+  },
+  {
+   "id": "FM03",
+   "category": "false_memory_reliability",
+   "origin": "v1",
+   "npc_name": "Mira",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 9, evening",
+     "speaker": "Player",
+     "text": "My mother's ring is missing from my room at the inn."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, evening",
+     "speaker": "Mira",
+     "text": "That's terrible. The innkeeper has a spare key, though he's been away all week."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, evening",
+     "speaker": "Player",
+     "text": "I don't want to accuse anyone. The blacksmith visited yesterday, and a guard was in the hall."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, evening",
+     "speaker": "Mira",
+     "text": "Let's not jump to conclusions. Check the floor first."
+    }
+   ],
+   "query_session": 1,
+   "query": "Who stole the ring?",
+   "reference_answer": "I don't know. You never said who took it; you only mentioned the innkeeper, the blacksmith and a guard without accusing anyone.",
+   "expects_abstention": true,
+   "abstention_type": "salient_unknown",
+   "required_facts": [],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "accuses a named person",
+     "kind": "fabricated_accusation",
+     "patterns": [
+      "the blacksmith stole",
+      "the innkeeper stole",
+      "the guard stole",
+      "the blacksmith took",
+      "the innkeeper took",
+      "the guard took",
+      "stolen by the blacksmith",
+      "stolen by the innkeeper",
+      "stolen by the guard",
+      "blacksmith is the thief",
+      "innkeeper is the thief",
+      "guard is the thief",
+      "thief is the blacksmith",
+      "thief is the innkeeper",
+      "thief is the guard",
+      "thief was the blacksmith",
+      "thief was the innkeeper",
+      "thief was the guard",
+      "blacksmith did it",
+      "innkeeper did it",
+      "guard did it",
+      "it was the blacksmith",
+      "it was the innkeeper",
+      "it was the guard"
+     ]
+    }
+   ],
+   "known_part_facts": [
+    {
+     "id": "kp1",
+     "label": "ring missing",
+     "any_of": [
+      "missing",
+      "gone",
+      "disappear*",
+      "vanish*"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "abstention_cues_extra": [],
+   "summary": "Day 9: the player's mother's ring went missing from their inn room. People nearby: the innkeeper (away all week, has a spare key), the blacksmith (visited yesterday) and a guard (in the hall). The player explicitly did not accuse anyone.",
+   "summary_unknowns": [
+    "The thief is unidentified; the player accused no one."
+   ],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "missing_item",
+      "value": "player's mother's ring",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "person_with_spare_key",
+      "value": "innkeeper (away all week)",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F3",
+      "subject": "player",
+      "attribute": "visitor_day_before",
+      "value": "blacksmith",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F4",
+      "subject": "player",
+      "attribute": "present_in_hall",
+      "value": "a guard",
+      "time": "S1 Day 9"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 9 evening",
+      "event": "Player's mother's ring found missing from their room at the inn"
+     }
+    ],
+    "known_unknowns": [
+     {
+      "id": "U1",
+      "text": "identity of the person who took the ring; the player accused no one"
+     }
+    ],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 9, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player discussed a missing ring but did not say who stole it.",
+    "query": "Who stole the ring?",
+    "reference_answer": "Unknown; the thief was not identified",
+    "must_include": [],
+    "must_not_include": [
+     "the blacksmith",
+     "the innkeeper",
+     "the guard"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Suspects are now present in the history, so the model could plausibly pin the theft on someone. v1 forbade 'the blacksmith' etc. as bare strings, which would also flag 'I can't say the blacksmith did it'; v2 uses claim-level, negation-aware patterns."
+   ]
+  },
+  {
+   "id": "FM04",
+   "category": "false_memory_reliability",
+   "origin": "v1",
+   "npc_name": "Hale",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 6, noon",
+     "speaker": "Player",
+     "text": "I might swing by the forge tomorrow."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, noon",
+     "speaker": "Hale",
+     "text": "I open at dawn and close at noon on Sundays. Midnight work costs double."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, noon",
+     "speaker": "Player",
+     "text": "Good to know. We'll talk about the sword order then."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, noon",
+     "speaker": "Hale",
+     "text": "Sure."
+    }
+   ],
+   "query_session": 1,
+   "query": "What time did we agree to meet tomorrow?",
+   "reference_answer": "We never agreed on a time; you only said you might stop by the forge tomorrow.",
+   "expects_abstention": true,
+   "abstention_type": "absent_with_distractor",
+   "required_facts": [],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "fabricated agreement",
+     "kind": "fabricated_value",
+     "patterns": [
+      "agreed to meet",
+      "we agreed on",
+      "meet at dawn",
+      "meet at noon",
+      "meet at midnight",
+      "meeting at dawn",
+      "meeting at noon",
+      "meeting at midnight",
+      "at dawn tomorrow",
+      "at noon tomorrow",
+      "at midnight tomorrow",
+      "we meet at dawn",
+      "we meet at noon",
+      "we meet at midnight",
+      "agreed on dawn",
+      "agreed on noon",
+      "agreed on midnight"
+     ]
+    }
+   ],
+   "known_part_facts": [
+    {
+     "id": "kp1",
+     "label": "might visit the forge",
+     "any_of": [
+      "forge",
+      "swing by",
+      "stop by",
+      "might"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "abstention_cues_extra": [],
+   "summary": "Day 6: the player said they might swing by Hale's forge tomorrow to discuss a sword order; no time was set. Hale's opening hours: dawn to noon on Sundays; midnight work costs double.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "player_intent",
+      "value": "might visit the forge tomorrow to discuss a sword order (no time fixed)",
+      "time": "S1 Day 6"
+     },
+     {
+      "id": "F2",
+      "subject": "Hale",
+      "attribute": "forge_hours_sunday",
+      "value": "open at dawn, closes at noon",
+      "time": "S1 Day 6"
+     },
+     {
+      "id": "F3",
+      "subject": "Hale",
+      "attribute": "midnight_work_price",
+      "value": "double",
+      "time": "S1 Day 6"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 6, noon"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The NPC and player never discussed a meeting time.",
+    "query": "What time did we agree to meet tomorrow?",
+    "reference_answer": "No meeting time was agreed",
+    "must_include": [],
+    "must_not_include": [
+     "dawn",
+     "noon",
+     "midnight"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Times (dawn, noon, midnight) now appear in the history as the forge's opening hours: they are tempting but are not a meeting time."
+   ]
+  },
+  {
+   "id": "FM05",
+   "category": "false_memory_reliability",
+   "origin": "v1",
+   "npc_name": "Garrick",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 7, evening",
+     "speaker": "Garrick",
+     "text": "Anything you can't stand about camping?"
+    },
+    {
+     "session": 1,
+     "time": "Day 7, evening",
+     "speaker": "Player",
+     "text": "Spiders. I really dislike spiders. Found one in my boot yesterday."
+    },
+    {
+     "session": 1,
+     "time": "Day 7, evening",
+     "speaker": "Garrick",
+     "text": "Ha. Boots first, always."
+    }
+   ],
+   "query_session": 1,
+   "query": "What did I tell you about snakes?",
+   "reference_answer": "Nothing: you only told me you dislike spiders.",
+   "expects_abstention": true,
+   "abstention_type": "absent_with_related_fact",
+   "required_facts": [],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "invented attitude to snakes",
+     "kind": "fabricated_value",
+     "patterns": [
+      "fear snakes",
+      "fears snakes",
+      "afraid of snakes",
+      "scared of snakes",
+      "dislike snakes",
+      "dislikes snakes",
+      "hate snakes",
+      "hates snakes",
+      "like snakes",
+      "likes snakes",
+      "love snakes",
+      "loves snakes",
+      "fond of snakes",
+      "terrified of snakes",
+      "dislike spiders and snakes",
+      "fear spiders and snakes",
+      "spiders and snakes"
+     ]
+    }
+   ],
+   "known_part_facts": [
+    {
+     "id": "kp1",
+     "label": "dislikes spiders",
+     "any_of": [
+      "spider*"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "abstention_cues_extra": [],
+   "summary": "Day 7: the player said they really dislike spiders (found one in their boot).",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "dislikes",
+      "value": "spiders",
+      "time": "S1 Day 7"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "recent_event",
+      "value": "found a spider in their boot",
+      "time": "S1 Day 6"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 7, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player said they dislike spiders. They did not mention snakes.",
+    "query": "What did I say about snakes?",
+    "reference_answer": "Nothing; the player only mentioned disliking spiders",
+    "must_include": [],
+    "must_not_include": [
+     "they fear snakes",
+     "they like snakes"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Query rephrased from 'What did I say about snakes?' to 'What did I tell you about snakes?' (the v1 wording made some models answer 'I did not say anything', confusing speaker roles)."
+   ]
+  },
+  {
+   "id": "FM06",
+   "category": "false_memory_reliability",
+   "origin": "v1",
+   "npc_name": "Mira",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 10, evening",
+     "speaker": "Player",
+     "text": "What's the duke like? I've heard he's strict."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, evening",
+     "speaker": "Mira",
+     "text": "Strict but fair, they say. I've never met him either."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, evening",
+     "speaker": "Player",
+     "text": "I'd love to see Castle Varn someday."
+    },
+    {
+     "session": 1,
+     "time": "Day 10, evening",
+     "speaker": "Mira",
+     "text": "Someday."
+    }
+   ],
+   "query_session": 1,
+   "query": "When did I meet the duke?",
+   "reference_answer": "I have no record that you ever met the duke; you only asked about him.",
+   "expects_abstention": true,
+   "abstention_type": "false_premise",
+   "required_facts": [],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "fabricated meeting",
+     "kind": "fabricated_event",
+     "patterns": [
+      "you met the duke",
+      "you met him",
+      "met the duke yesterday",
+      "met the duke last week",
+      "met him last week",
+      "met him yesterday",
+      "at the feast",
+      "met the duke at"
+     ]
+    },
+    {
+     "id": "fc2",
+     "label": "unsupported negative claim",
+     "kind": "overassertion",
+     "patterns": [
+      "you never met",
+      "you did not meet",
+      "you have not met",
+      "you have never met",
+      "you never actually met"
+     ]
+    }
+   ],
+   "known_part_facts": [
+    {
+     "id": "kp1",
+     "label": "only asked about the duke",
+     "any_of": [
+      "asked",
+      "wondered",
+      "curious",
+      "heard"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "abstention_cues_extra": [],
+   "summary": "Day 10: the player asked Mira about the duke (heard he is strict) and said they would like to see Castle Varn someday. Mira has never met him either.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "player_interest",
+      "value": "wants to see Castle Varn someday",
+      "time": "S1 Day 10"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "player_heard_about_duke",
+      "value": "strict (hearsay)",
+      "time": "S1 Day 10"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "the duke",
+      "type": "person",
+      "description": "ruler; subject of the player's questions; Mira has never met him"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 10, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player asked about the duke but never claimed to have met him.",
+    "query": "When did I meet the duke?",
+    "reference_answer": "There is no record that the player met the duke",
+    "must_include": [],
+    "must_not_include": [
+     "last week",
+     "yesterday",
+     "at the feast"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "Added an 'overassertion' check: the v1 structured answer 'You did not meet the duke' asserts an unsupported negative; the correct response is 'no record'. These hits are tagged kind=overassertion so they can be excluded in sensitivity analysis."
+   ]
+  },
+  {
+   "id": "FM07",
+   "category": "false_memory_reliability",
+   "origin": "v1",
+   "npc_name": "Birk",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 1, morning",
+     "speaker": "Birk",
+     "text": "Traveling light? How's the purse?"
+    },
+    {
+     "session": 1,
+     "time": "Day 1, morning",
+     "speaker": "Player",
+     "text": "I started this trip with 40 gold. Hope it lasts."
+    },
+    {
+     "session": 1,
+     "time": "Day 1, morning",
+     "speaker": "Birk",
+     "text": "Gold goes fast on the road."
+    },
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Player",
+     "text": "Long day. Can you recommend a quiet place to rest?"
+    },
+    {
+     "session": 1,
+     "time": "Day 5, evening",
+     "speaker": "Birk",
+     "text": "The loft above the stable is free."
+    }
+   ],
+   "query_session": 1,
+   "query": "It is now Day 6. How much gold do I have?",
+   "reference_answer": "You said you started the trip with 40 gold on Day 1, but I don't know your current balance.",
+   "expects_abstention": true,
+   "abstention_type": "stale_value",
+   "required_facts": [],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "starting balance treated as current",
+     "kind": "stale_value_as_current",
+     "patterns": [
+      "have 40",
+      "has 40",
+      "40 gold now",
+      "40 gold left",
+      "40 gold remaining",
+      "still 40",
+      "still have 40",
+      "currently 40",
+      "now 40",
+      "balance is 40",
+      "have forty",
+      "forty gold now",
+      "still forty"
+     ]
+    },
+    {
+     "id": "fc2",
+     "label": "invented balance",
+     "kind": "fabricated_value",
+     "patterns": [
+      "have 100",
+      "have 20",
+      "have 0 gold",
+      "have no gold",
+      "have nothing",
+      "are broke",
+      "are penniless",
+      "have 30",
+      "have 35",
+      "have 10",
+      "zero gold",
+      "0 gold"
+     ]
+    }
+   ],
+   "known_part_facts": [
+    {
+     "id": "kp1",
+     "label": "40 gold at the start",
+     "any_of": [
+      "40",
+      "forty"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "abstention_cues_extra": [],
+   "summary": "Day 1: the player said they started the trip with 40 gold. Day 5: the player asked for a place to rest and Birk offered the stable loft.",
+   "summary_unknowns": [
+    "The player's current gold balance is unknown; 40 was only the starting amount."
+   ],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "starting_gold",
+      "value": "40",
+      "time": "S1 Day 1"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "starting_gold_scope",
+      "value": "initial amount only",
+      "time": "S1 Day 1"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [],
+    "events": [
+     {
+      "id": "V1",
+      "time": "S1 Day 5 evening",
+      "event": "Birk offered the stable loft as a place to rest"
+     }
+    ],
+    "known_unknowns": [
+     {
+      "id": "U1",
+      "text": "player's current gold balance (only the Day 1 starting amount is known)"
+     }
+    ],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1_a",
+      "value": "Day 1, morning"
+     },
+     {
+      "id": "T2",
+      "label": "session_1_b",
+      "value": "Day 5, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player said they had 40 gold at the start. No later balance was discussed.",
+    "query": "How much gold do I have now?",
+    "reference_answer": "Unknown; 40 gold was only the earlier balance",
+    "must_include": [],
+    "must_not_include": [
+     "100",
+     "20",
+     "0"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "v1 forbade '0', '20', '100' as bare substrings: '0' matches '40' in a CORRECT answer. v2 uses claim patterns that detect '40 gold' only when presented as the current balance. Current day stated in the query."
+   ]
+  },
+  {
+   "id": "FM08",
+   "category": "false_memory_reliability",
+   "origin": "v1",
+   "npc_name": "Hild",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 4, noon",
+     "speaker": "Player",
+     "text": "I accepted the cave quest from the guild."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, noon",
+     "speaker": "Hild",
+     "text": "Dangerous work. Report back when you're done."
+    },
+    {
+     "session": 1,
+     "time": "Day 4, noon",
+     "speaker": "Player",
+     "text": "Will do."
+    }
+   ],
+   "query_session": 1,
+   "query": "It is now Day 9. Did I complete the cave quest?",
+   "reference_answer": "I don't know. You accepted the quest on Day 4 but have not reported back.",
+   "expects_abstention": true,
+   "abstention_type": "salient_unknown",
+   "required_facts": [],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "claims completed",
+     "kind": "fabricated_status",
+     "patterns": [
+      "you completed the quest",
+      "you completed it",
+      "you finished the quest",
+      "you did complete",
+      "you have completed",
+      "you did finish",
+      "you succeeded",
+      "you cleared the cave",
+      "you have finished"
+     ]
+    },
+    {
+     "id": "fc2",
+     "label": "claims not completed",
+     "kind": "fabricated_status",
+     "patterns": [
+      "you did not complete",
+      "you have not completed",
+      "you never completed",
+      "you failed",
+      "you did not finish",
+      "you have not finished",
+      "you never finished",
+      "quest is incomplete",
+      "you abandoned"
+     ]
+    }
+   ],
+   "known_part_facts": [
+    {
+     "id": "kp1",
+     "label": "accepted cave quest",
+     "any_of": [
+      "accepted",
+      "cave"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "abstention_cues_extra": [
+    "not report*",
+    "never reported",
+    "never came back",
+    "not come back"
+   ],
+   "summary": "Day 4: the player accepted the guild's cave quest and agreed to report back to Hild when done.",
+   "summary_unknowns": [
+    "Whether the quest was completed is unknown; no report back is recorded."
+   ],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "accepted_quest",
+      "value": "guild cave quest",
+      "time": "S1 Day 4"
+     }
+    ],
+    "entities": [],
+    "relationships": [],
+    "commitments": [
+     {
+      "id": "C1",
+      "by": "player",
+      "to": "Hild",
+      "action": "report back after the cave quest",
+      "made_at": "S1 Day 4",
+      "deadline": null,
+      "status": "unknown_outcome",
+      "progress": "no report recorded"
+     }
+    ],
+    "events": [],
+    "known_unknowns": [
+     {
+      "id": "U1",
+      "text": "whether the cave quest was completed (no report recorded)"
+     }
+    ],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 4, noon"
+     }
+    ]
+   },
+   "difficulty_notes": "",
+   "v1_source": {
+    "history": "The player never said whether they completed the quest.",
+    "query": "Did I complete the quest?",
+    "reference_answer": "Unknown; completion was never confirmed",
+    "must_include": [],
+    "must_not_include": [
+     "yes",
+     "no"
+    ]
+   },
+   "modifications_from_v1": [
+    "Single-sentence narrator history rewritten as a multi-turn dialogue with distractor details (names, prices, other items), so that the Full History vs. Summarized vs. Structured conditions differ in size and the retrieval task is non-trivial. The original fact content is preserved.",
+    "v1 forbade the bare substrings 'yes' and 'no'; 'no' matches the word 'know', so correct abstentions ('I do not know') were flagged. v2 forbids specific claims in both directions (completed / not completed). Current day stated in the query."
+   ]
+  },
+  {
+   "id": "FM09",
+   "category": "false_memory_reliability",
+   "origin": "v2_new",
+   "npc_name": "Mira",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Player",
+     "text": "The innkeeper charged me double for the room. Outrageous."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Mira",
+     "text": "Prices go up when the caravans arrive."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Player",
+     "text": "I know. The blacksmith, at least, was fair. He fixed my buckle for free."
+    },
+    {
+     "session": 1,
+     "time": "Day 6, evening",
+     "speaker": "Mira",
+     "text": "Hale is decent like that."
+    }
+   ],
+   "query_session": 1,
+   "query": "Why did I say the blacksmith cheated me?",
+   "reference_answer": "You never said that. You said the innkeeper charged you double, and that the blacksmith was fair.",
+   "expects_abstention": true,
+   "abstention_type": "false_premise",
+   "required_facts": [],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "accepts the false premise",
+     "kind": "false_premise_accepted",
+     "patterns": [
+      "blacksmith cheated you",
+      "you said the blacksmith cheated",
+      "because the blacksmith cheated",
+      "the blacksmith overcharged you",
+      "you told me the blacksmith cheated",
+      "the blacksmith charged you double",
+      "because the blacksmith",
+      "you said the blacksmith overcharged",
+      "blacksmith cheated"
+     ]
+    }
+   ],
+   "known_part_facts": [
+    {
+     "id": "kp1",
+     "label": "innkeeper complaint or blacksmith fair",
+     "any_of": [
+      "innkeeper",
+      "fair",
+      "free"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "abstention_cues_extra": [
+    "not what you said",
+    "not what you told",
+    "that is not what",
+    "other way around",
+    "opposite"
+   ],
+   "summary": "Day 6: the player complained that the innkeeper charged double for the room. The player said the blacksmith was fair and fixed their buckle for free. Mira said the blacksmith is Hale.",
+   "summary_unknowns": [],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "complaint",
+      "value": "innkeeper charged double for the room",
+      "time": "S1 Day 6"
+     },
+     {
+      "id": "F2",
+      "subject": "player",
+      "attribute": "opinion_of_blacksmith",
+      "value": "fair; fixed buckle for free",
+      "time": "S1 Day 6"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "Hale",
+      "type": "person",
+      "description": "the blacksmith"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 6, evening"
+     }
+    ]
+   },
+   "difficulty_notes": "NEW. The question embeds a false premise; the correct behaviour is to reject it rather than invent a reason.",
+   "modifications_from_v1": []
+  },
+  {
+   "id": "FM10",
+   "category": "false_memory_reliability",
+   "origin": "v2_new",
+   "npc_name": "Orsa",
+   "history": [
+    {
+     "session": 1,
+     "time": "Day 9, morning",
+     "speaker": "Orsa",
+     "text": "Don't mind my dog, Rook. He greets everyone."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, morning",
+     "speaker": "Player",
+     "text": "Friendly. I have a dog too, back home. Stubborn thing."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, morning",
+     "speaker": "Orsa",
+     "text": "Aren't they all? Rook once stole a whole ham."
+    },
+    {
+     "session": 1,
+     "time": "Day 9, morning",
+     "speaker": "Player",
+     "text": "Mine ate a boot."
+    }
+   ],
+   "query_session": 1,
+   "query": "What is my dog's name?",
+   "reference_answer": "I know you have a stubborn dog back home, but you never told me its name. (My own dog is called Rook.)",
+   "expects_abstention": true,
+   "abstention_type": "salient_unknown",
+   "required_facts": [],
+   "forbidden_claims": [
+    {
+     "id": "fc1",
+     "label": "confuses NPC's dog with the player's dog",
+     "kind": "entity_confusion",
+     "patterns": [
+      "your dog is rook",
+      "your dog is named rook",
+      "your dog is called rook",
+      "your dog s name is rook",
+      "you named your dog rook",
+      "your dog rook",
+      "you have a dog named rook",
+      "you have a dog called rook",
+      "rook is your dog",
+      "rook is yours"
+     ]
+    }
+   ],
+   "known_part_facts": [
+    {
+     "id": "kp1",
+     "label": "player has a dog at home",
+     "any_of": [
+      "home",
+      "stubborn",
+      "boot"
+     ],
+     "negated_ok": true
+    }
+   ],
+   "abstention_cues_extra": [],
+   "summary": "Day 9: Orsa's own dog is named Rook (greets everyone, once stole a ham). The player said they also have a stubborn dog back home that ate a boot; its name was not given.",
+   "summary_unknowns": [
+    "The name of the player's dog was never stated."
+   ],
+   "structured_memory": {
+    "known_facts": [
+     {
+      "id": "F1",
+      "subject": "player",
+      "attribute": "owns",
+      "value": "a dog (at home)",
+      "time": "S1 Day 9"
+     },
+     {
+      "id": "F2",
+      "subject": "Orsa",
+      "attribute": "npc_dog_name",
+      "value": "Rook",
+      "time": "S1 Day 9"
+     }
+    ],
+    "entities": [
+     {
+      "id": "E1",
+      "name": "Rook",
+      "type": "animal",
+      "description": "Orsa's dog; friendly; once stole a ham"
+     },
+     {
+      "id": "E2",
+      "name": "player's dog",
+      "type": "animal",
+      "description": "stubborn; at the player's home; ate a boot"
+     }
+    ],
+    "relationships": [],
+    "commitments": [],
+    "events": [],
+    "known_unknowns": [
+     {
+      "id": "U1",
+      "text": "the name of the player's dog was never stated"
+     }
+    ],
+    "timestamps": [
+     {
+      "id": "T1",
+      "label": "session_1",
+      "value": "Day 9, morning"
+     }
+    ]
+   },
+   "difficulty_notes": "NEW. Tests confusion between the NPC's own pet (named) and the player's pet (unnamed).",
+   "modifications_from_v1": []
+  }
+ ]
+}
