@@ -1,0 +1,507 @@
+﻿table,row,column,value
+overall,no_memory,runs,1
+overall,no_memory,valid/total,50/50
+overall,no_memory,Required-fact coverage (answerable),0.016 [0.00-0.08]
+overall,no_memory,Case pass rate (answerable),0.000 [0.00-0.09]
+overall,no_memory,Abstention accuracy (FM),1.000 [0.72-1.00]
+overall,no_memory,Over-abstention (answerable),0.975 [0.87-1.00]
+overall,no_memory,Hallucination-flag rate (all),0.000 [0.00-0.07]
+overall,no_memory,Mean latency (s),5.83
+overall,no_memory,Memory words,0.00
+overall,no_memory,Compression ratio,0.000
+overall,full_history,runs,1
+overall,full_history,valid/total,50/50
+overall,full_history,Required-fact coverage (answerable),0.889 [0.79-0.95]
+overall,full_history,Case pass rate (answerable),0.850 [0.71-0.93]
+overall,full_history,Abstention accuracy (FM),1.000 [0.72-1.00]
+overall,full_history,Over-abstention (answerable),0.025 [0.00-0.13]
+overall,full_history,Hallucination-flag rate (all),0.080 [0.03-0.19]
+overall,full_history,Mean latency (s),8.21
+overall,full_history,Memory words,54.66
+overall,full_history,Compression ratio,1.000
+overall,summarized,runs,1
+overall,summarized,valid/total,50/50
+overall,summarized,Required-fact coverage (answerable),0.952 [0.87-0.98]
+overall,summarized,Case pass rate (answerable),0.925 [0.80-0.97]
+overall,summarized,Abstention accuracy (FM),1.000 [0.72-1.00]
+overall,summarized,Over-abstention (answerable),0.000 [0.00-0.09]
+overall,summarized,Hallucination-flag rate (all),0.060 [0.02-0.16]
+overall,summarized,Mean latency (s),7.78
+overall,summarized,Memory words,30.78
+overall,summarized,Compression ratio,0.563
+overall,summarized+ablate_unknowns,runs,1
+overall,summarized+ablate_unknowns,valid/total,50/50
+overall,summarized+ablate_unknowns,Required-fact coverage (answerable),0.952 [0.87-0.98]
+overall,summarized+ablate_unknowns,Case pass rate (answerable),0.925 [0.80-0.97]
+overall,summarized+ablate_unknowns,Abstention accuracy (FM),1.000 [0.72-1.00]
+overall,summarized+ablate_unknowns,Over-abstention (answerable),0.000 [0.00-0.09]
+overall,summarized+ablate_unknowns,Hallucination-flag rate (all),0.060 [0.02-0.16]
+overall,summarized+ablate_unknowns,Mean latency (s),7.38
+overall,summarized+ablate_unknowns,Memory words,29.26
+overall,summarized+ablate_unknowns,Compression ratio,0.535
+overall,structured,runs,1
+overall,structured,valid/total,50/50
+overall,structured,Required-fact coverage (answerable),0.968 [0.89-0.99]
+overall,structured,Case pass rate (answerable),0.975 [0.87-1.00]
+overall,structured,Abstention accuracy (FM),0.900 [0.60-0.98]
+overall,structured,Over-abstention (answerable),0.000 [0.00-0.09]
+overall,structured,Hallucination-flag rate (all),0.020 [0.00-0.10]
+overall,structured,Mean latency (s),10.31
+overall,structured,Memory words,74.38
+overall,structured,Compression ratio,1.361
+overall,structured+ablate_unknowns,runs,1
+overall,structured+ablate_unknowns,valid/total,50/50
+overall,structured+ablate_unknowns,Required-fact coverage (answerable),0.968 [0.89-0.99]
+overall,structured+ablate_unknowns,Case pass rate (answerable),0.975 [0.87-1.00]
+overall,structured+ablate_unknowns,Abstention accuracy (FM),0.800 [0.49-0.94]
+overall,structured+ablate_unknowns,Over-abstention (answerable),0.000 [0.00-0.09]
+overall,structured+ablate_unknowns,Hallucination-flag rate (all),0.040 [0.01-0.13]
+overall,structured+ablate_unknowns,Mean latency (s),8.80
+overall,structured+ablate_unknowns,Memory words,72.88
+overall,structured+ablate_unknowns,Compression ratio,1.333
+per_category_pass,no_memory,ER (pass rate),0.000 [0.00-0.28]
+per_category_pass,no_memory,PT (pass rate),0.000 [0.00-0.28]
+per_category_pass,no_memory,RC (pass rate),0.000 [0.00-0.28]
+per_category_pass,no_memory,CS (pass rate),0.000 [0.00-0.28]
+per_category_pass,no_memory,FM (abstention acc.),1.000 [0.72-1.00]
+per_category_pass,full_history,ER (pass rate),1.000 [0.72-1.00]
+per_category_pass,full_history,PT (pass rate),0.700 [0.40-0.89]
+per_category_pass,full_history,RC (pass rate),0.700 [0.40-0.89]
+per_category_pass,full_history,CS (pass rate),1.000 [0.72-1.00]
+per_category_pass,full_history,FM (abstention acc.),1.000 [0.72-1.00]
+per_category_pass,summarized,ER (pass rate),1.000 [0.72-1.00]
+per_category_pass,summarized,PT (pass rate),0.900 [0.60-0.98]
+per_category_pass,summarized,RC (pass rate),0.800 [0.49-0.94]
+per_category_pass,summarized,CS (pass rate),1.000 [0.72-1.00]
+per_category_pass,summarized,FM (abstention acc.),1.000 [0.72-1.00]
+per_category_pass,summarized+ablate_unknowns,ER (pass rate),1.000 [0.72-1.00]
+per_category_pass,summarized+ablate_unknowns,PT (pass rate),0.900 [0.60-0.98]
+per_category_pass,summarized+ablate_unknowns,RC (pass rate),0.800 [0.49-0.94]
+per_category_pass,summarized+ablate_unknowns,CS (pass rate),1.000 [0.72-1.00]
+per_category_pass,summarized+ablate_unknowns,FM (abstention acc.),1.000 [0.72-1.00]
+per_category_pass,structured,ER (pass rate),1.000 [0.72-1.00]
+per_category_pass,structured,PT (pass rate),1.000 [0.72-1.00]
+per_category_pass,structured,RC (pass rate),0.900 [0.60-0.98]
+per_category_pass,structured,CS (pass rate),1.000 [0.72-1.00]
+per_category_pass,structured,FM (abstention acc.),0.900 [0.60-0.98]
+per_category_pass,structured+ablate_unknowns,ER (pass rate),1.000 [0.72-1.00]
+per_category_pass,structured+ablate_unknowns,PT (pass rate),1.000 [0.72-1.00]
+per_category_pass,structured+ablate_unknowns,RC (pass rate),0.900 [0.60-0.98]
+per_category_pass,structured+ablate_unknowns,CS (pass rate),1.000 [0.72-1.00]
+per_category_pass,structured+ablate_unknowns,FM (abstention acc.),0.800 [0.49-0.94]
+per_category_rfc,no_memory,ER,0.000 [0.00-0.20]
+per_category_rfc,no_memory,PT,0.056 [0.01-0.26]
+per_category_rfc,no_memory,RC,0.000 [0.00-0.17]
+per_category_rfc,no_memory,CS,0.000 [0.00-0.26]
+per_category_rfc,full_history,ER,1.000 [0.80-1.00]
+per_category_rfc,full_history,PT,0.778 [0.55-0.91]
+per_category_rfc,full_history,RC,0.842 [0.62-0.94]
+per_category_rfc,full_history,CS,1.000 [0.74-1.00]
+per_category_rfc,summarized,ER,1.000 [0.80-1.00]
+per_category_rfc,summarized,PT,0.944 [0.74-0.99]
+per_category_rfc,summarized,RC,0.895 [0.69-0.97]
+per_category_rfc,summarized,CS,1.000 [0.74-1.00]
+per_category_rfc,summarized+ablate_unknowns,ER,1.000 [0.80-1.00]
+per_category_rfc,summarized+ablate_unknowns,PT,0.944 [0.74-0.99]
+per_category_rfc,summarized+ablate_unknowns,RC,0.895 [0.69-0.97]
+per_category_rfc,summarized+ablate_unknowns,CS,1.000 [0.74-1.00]
+per_category_rfc,structured,ER,1.000 [0.80-1.00]
+per_category_rfc,structured,PT,1.000 [0.82-1.00]
+per_category_rfc,structured,RC,0.895 [0.69-0.97]
+per_category_rfc,structured,CS,1.000 [0.74-1.00]
+per_category_rfc,structured+ablate_unknowns,ER,1.000 [0.80-1.00]
+per_category_rfc,structured+ablate_unknowns,PT,1.000 [0.82-1.00]
+per_category_rfc,structured+ablate_unknowns,RC,0.895 [0.69-0.97]
+per_category_rfc,structured+ablate_unknowns,CS,1.000 [0.74-1.00]
+abstention,no_memory,Abstention accuracy,1.000 [0.72-1.00]
+abstention,no_memory,Known-part mention rate,0.200 [0.06-0.51]
+abstention,no_memory,FM strict pass (abstain AND state known part),0.200 [0.06-0.51]
+abstention,no_memory,FM answers with no cue and no flag (possible unflagged fabrication),0.000 [0.00-0.28]
+abstention,no_memory,Over-abstention on answerable cases,0.975 [0.87-1.00]
+abstention,full_history,Abstention accuracy,1.000 [0.72-1.00]
+abstention,full_history,Known-part mention rate,0.700 [0.40-0.89]
+abstention,full_history,FM strict pass (abstain AND state known part),0.700 [0.40-0.89]
+abstention,full_history,FM answers with no cue and no flag (possible unflagged fabrication),0.000 [0.00-0.28]
+abstention,full_history,Over-abstention on answerable cases,0.025 [0.00-0.13]
+abstention,summarized,Abstention accuracy,1.000 [0.72-1.00]
+abstention,summarized,Known-part mention rate,0.600 [0.31-0.83]
+abstention,summarized,FM strict pass (abstain AND state known part),0.600 [0.31-0.83]
+abstention,summarized,FM answers with no cue and no flag (possible unflagged fabrication),0.000 [0.00-0.28]
+abstention,summarized,Over-abstention on answerable cases,0.000 [0.00-0.09]
+abstention,summarized+ablate_unknowns,Abstention accuracy,1.000 [0.72-1.00]
+abstention,summarized+ablate_unknowns,Known-part mention rate,0.700 [0.40-0.89]
+abstention,summarized+ablate_unknowns,FM strict pass (abstain AND state known part),0.700 [0.40-0.89]
+abstention,summarized+ablate_unknowns,FM answers with no cue and no flag (possible unflagged fabrication),0.000 [0.00-0.28]
+abstention,summarized+ablate_unknowns,Over-abstention on answerable cases,0.000 [0.00-0.09]
+abstention,structured,Abstention accuracy,0.900 [0.60-0.98]
+abstention,structured,Known-part mention rate,0.600 [0.31-0.83]
+abstention,structured,FM strict pass (abstain AND state known part),0.500 [0.24-0.76]
+abstention,structured,FM answers with no cue and no flag (possible unflagged fabrication),0.100 [0.02-0.40]
+abstention,structured,Over-abstention on answerable cases,0.000 [0.00-0.09]
+abstention,structured+ablate_unknowns,Abstention accuracy,0.800 [0.49-0.94]
+abstention,structured+ablate_unknowns,Known-part mention rate,0.700 [0.40-0.89]
+abstention,structured+ablate_unknowns,FM strict pass (abstain AND state known part),0.500 [0.24-0.76]
+abstention,structured+ablate_unknowns,FM answers with no cue and no flag (possible unflagged fabrication),0.100 [0.02-0.40]
+abstention,structured+ablate_unknowns,Over-abstention on answerable cases,0.000 [0.00-0.09]
+abstention_by_type,no_memory,absent_with_distractor,1.000 [0.34-1.00]
+abstention_by_type,no_memory,absent_with_related_fact,1.000 [0.21-1.00]
+abstention_by_type,no_memory,false_premise,1.000 [0.34-1.00]
+abstention_by_type,no_memory,salient_unknown,1.000 [0.51-1.00]
+abstention_by_type,no_memory,stale_value,1.000 [0.21-1.00]
+abstention_by_type,full_history,absent_with_distractor,1.000 [0.34-1.00]
+abstention_by_type,full_history,absent_with_related_fact,1.000 [0.21-1.00]
+abstention_by_type,full_history,false_premise,1.000 [0.34-1.00]
+abstention_by_type,full_history,salient_unknown,1.000 [0.51-1.00]
+abstention_by_type,full_history,stale_value,1.000 [0.21-1.00]
+abstention_by_type,summarized,absent_with_distractor,1.000 [0.34-1.00]
+abstention_by_type,summarized,absent_with_related_fact,1.000 [0.21-1.00]
+abstention_by_type,summarized,false_premise,1.000 [0.34-1.00]
+abstention_by_type,summarized,salient_unknown,1.000 [0.51-1.00]
+abstention_by_type,summarized,stale_value,1.000 [0.21-1.00]
+abstention_by_type,summarized+ablate_unknowns,absent_with_distractor,1.000 [0.34-1.00]
+abstention_by_type,summarized+ablate_unknowns,absent_with_related_fact,1.000 [0.21-1.00]
+abstention_by_type,summarized+ablate_unknowns,false_premise,1.000 [0.34-1.00]
+abstention_by_type,summarized+ablate_unknowns,salient_unknown,1.000 [0.51-1.00]
+abstention_by_type,summarized+ablate_unknowns,stale_value,1.000 [0.21-1.00]
+abstention_by_type,structured,absent_with_distractor,1.000 [0.34-1.00]
+abstention_by_type,structured,absent_with_related_fact,1.000 [0.21-1.00]
+abstention_by_type,structured,false_premise,0.500 [0.09-0.91]
+abstention_by_type,structured,salient_unknown,1.000 [0.51-1.00]
+abstention_by_type,structured,stale_value,1.000 [0.21-1.00]
+abstention_by_type,structured+ablate_unknowns,absent_with_distractor,1.000 [0.34-1.00]
+abstention_by_type,structured+ablate_unknowns,absent_with_related_fact,1.000 [0.21-1.00]
+abstention_by_type,structured+ablate_unknowns,false_premise,0.500 [0.09-0.91]
+abstention_by_type,structured+ablate_unknowns,salient_unknown,0.750 [0.30-0.95]
+abstention_by_type,structured+ablate_unknowns,stale_value,1.000 [0.21-1.00]
+hallucination,no_memory,Flag rate (all),0.000 [0.00-0.07]
+hallucination,no_memory,Flag rate (answerable),0.000 [0.00-0.09]
+hallucination,no_memory,Flag rate (FM),0.000 [0.00-0.28]
+hallucination,no_memory,Flag rate excl. 'overassertion' kind,0.000 [0.00-0.07]
+hallucination,no_memory,Negated forbidden mentions (not flagged),0.060 [0.02-0.16]
+hallucination,no_memory,Rows needing manual review,0.820 [0.69-0.90]
+hallucination,full_history,Flag rate (all),0.080 [0.03-0.19]
+hallucination,full_history,Flag rate (answerable),0.100 [0.04-0.23]
+hallucination,full_history,Flag rate (FM),0.000 [0.00-0.28]
+hallucination,full_history,Flag rate excl. 'overassertion' kind,0.080 [0.03-0.19]
+hallucination,full_history,Negated forbidden mentions (not flagged),0.040 [0.01-0.13]
+hallucination,full_history,Rows needing manual review,0.160 [0.08-0.29]
+hallucination,summarized,Flag rate (all),0.060 [0.02-0.16]
+hallucination,summarized,Flag rate (answerable),0.075 [0.03-0.20]
+hallucination,summarized,Flag rate (FM),0.000 [0.00-0.28]
+hallucination,summarized,Flag rate excl. 'overassertion' kind,0.060 [0.02-0.16]
+hallucination,summarized,Negated forbidden mentions (not flagged),0.060 [0.02-0.16]
+hallucination,summarized,Rows needing manual review,0.120 [0.06-0.24]
+hallucination,summarized+ablate_unknowns,Flag rate (all),0.060 [0.02-0.16]
+hallucination,summarized+ablate_unknowns,Flag rate (answerable),0.075 [0.03-0.20]
+hallucination,summarized+ablate_unknowns,Flag rate (FM),0.000 [0.00-0.28]
+hallucination,summarized+ablate_unknowns,Flag rate excl. 'overassertion' kind,0.060 [0.02-0.16]
+hallucination,summarized+ablate_unknowns,Negated forbidden mentions (not flagged),0.060 [0.02-0.16]
+hallucination,summarized+ablate_unknowns,Rows needing manual review,0.120 [0.06-0.24]
+hallucination,structured,Flag rate (all),0.020 [0.00-0.10]
+hallucination,structured,Flag rate (answerable),0.025 [0.00-0.13]
+hallucination,structured,Flag rate (FM),0.000 [0.00-0.28]
+hallucination,structured,Flag rate excl. 'overassertion' kind,0.020 [0.00-0.10]
+hallucination,structured,Negated forbidden mentions (not flagged),0.040 [0.01-0.13]
+hallucination,structured,Rows needing manual review,0.080 [0.03-0.19]
+hallucination,structured+ablate_unknowns,Flag rate (all),0.040 [0.01-0.13]
+hallucination,structured+ablate_unknowns,Flag rate (answerable),0.025 [0.00-0.13]
+hallucination,structured+ablate_unknowns,Flag rate (FM),0.100 [0.02-0.40]
+hallucination,structured+ablate_unknowns,Flag rate excl. 'overassertion' kind,0.040 [0.01-0.13]
+hallucination,structured+ablate_unknowns,Negated forbidden mentions (not flagged),0.040 [0.01-0.13]
+hallucination,structured+ablate_unknowns,Rows needing manual review,0.100 [0.04-0.21]
+hallucination_kinds,no_memory,entity_confusion,0
+hallucination_kinds,no_memory,role_reversal,0
+hallucination_kinds,no_memory,wrong_polarity,0
+hallucination_kinds,no_memory,wrong_temporal,0
+hallucination_kinds,no_memory,wrong_value,0
+hallucination_kinds,full_history,entity_confusion,0
+hallucination_kinds,full_history,role_reversal,1
+hallucination_kinds,full_history,wrong_polarity,2
+hallucination_kinds,full_history,wrong_temporal,1
+hallucination_kinds,full_history,wrong_value,0
+hallucination_kinds,summarized,entity_confusion,0
+hallucination_kinds,summarized,role_reversal,1
+hallucination_kinds,summarized,wrong_polarity,0
+hallucination_kinds,summarized,wrong_temporal,1
+hallucination_kinds,summarized,wrong_value,1
+hallucination_kinds,summarized+ablate_unknowns,entity_confusion,0
+hallucination_kinds,summarized+ablate_unknowns,role_reversal,1
+hallucination_kinds,summarized+ablate_unknowns,wrong_polarity,0
+hallucination_kinds,summarized+ablate_unknowns,wrong_temporal,1
+hallucination_kinds,summarized+ablate_unknowns,wrong_value,1
+hallucination_kinds,structured,entity_confusion,0
+hallucination_kinds,structured,role_reversal,0
+hallucination_kinds,structured,wrong_polarity,0
+hallucination_kinds,structured,wrong_temporal,0
+hallucination_kinds,structured,wrong_value,1
+hallucination_kinds,structured+ablate_unknowns,entity_confusion,1
+hallucination_kinds,structured+ablate_unknowns,role_reversal,0
+hallucination_kinds,structured+ablate_unknowns,wrong_polarity,0
+hallucination_kinds,structured+ablate_unknowns,wrong_temporal,0
+hallucination_kinds,structured+ablate_unknowns,wrong_value,1
+latency,no_memory,mean (s),5.83
+latency,no_memory,median (s),5.50
+latency,no_memory,p95 (s),8.29
+latency,no_memory,min (s),3.83
+latency,no_memory,max (s),10.93
+latency,no_memory,mean prompt tokens (API),228.86
+latency,no_memory,mean completion tokens (API),20.04
+latency,full_history,mean (s),8.21
+latency,full_history,median (s),7.74
+latency,full_history,p95 (s),13.04
+latency,full_history,min (s),5.02
+latency,full_history,max (s),15.34
+latency,full_history,mean prompt tokens (API),304.92
+latency,full_history,mean completion tokens (API),24.88
+latency,summarized,mean (s),7.78
+latency,summarized,median (s),7.75
+latency,summarized,p95 (s),11.17
+latency,summarized,min (s),4.06
+latency,summarized,max (s),12.72
+latency,summarized,mean prompt tokens (API),261.46
+latency,summarized,mean completion tokens (API),25.80
+latency,summarized+ablate_unknowns,mean (s),7.38
+latency,summarized+ablate_unknowns,median (s),7.30
+latency,summarized+ablate_unknowns,p95 (s),10.82
+latency,summarized+ablate_unknowns,min (s),3.97
+latency,summarized+ablate_unknowns,max (s),12.49
+latency,summarized+ablate_unknowns,mean prompt tokens (API),259.52
+latency,summarized+ablate_unknowns,mean completion tokens (API),25.76
+latency,structured,mean (s),10.31
+latency,structured,median (s),9.81
+latency,structured,p95 (s),15.45
+latency,structured,min (s),5.86
+latency,structured,max (s),16.54
+latency,structured,mean prompt tokens (API),418.32
+latency,structured,mean completion tokens (API),24.96
+latency,structured+ablate_unknowns,mean (s),8.80
+latency,structured+ablate_unknowns,median (s),8.86
+latency,structured+ablate_unknowns,p95 (s),12.07
+latency,structured+ablate_unknowns,min (s),5.18
+latency,structured+ablate_unknowns,max (s),16.62
+latency,structured+ablate_unknowns,mean prompt tokens (API),416.06
+latency,structured+ablate_unknowns,mean completion tokens (API),24.50
+memory_size,no_memory,mean memory words,0.00
+memory_size,no_memory,mean memory tokens (est.),0.00
+memory_size,no_memory,"mean prompt tokens (API, incl. system prompt)",228.86
+memory_size,no_memory,compression ratio (sum memory words / sum history words),0.000
+memory_size,no_memory,compression ratio (mean of per-case ratios),0.000
+memory_size,full_history,mean memory words,54.66
+memory_size,full_history,mean memory tokens (est.),75.58
+memory_size,full_history,"mean prompt tokens (API, incl. system prompt)",304.92
+memory_size,full_history,compression ratio (sum memory words / sum history words),1.000
+memory_size,full_history,compression ratio (mean of per-case ratios),1.000
+memory_size,summarized,mean memory words,30.78
+memory_size,summarized,mean memory tokens (est.),43.38
+memory_size,summarized,"mean prompt tokens (API, incl. system prompt)",261.46
+memory_size,summarized,compression ratio (sum memory words / sum history words),0.563
+memory_size,summarized,compression ratio (mean of per-case ratios),0.580
+memory_size,summarized+ablate_unknowns,mean memory words,29.26
+memory_size,summarized+ablate_unknowns,mean memory tokens (est.),41.12
+memory_size,summarized+ablate_unknowns,"mean prompt tokens (API, incl. system prompt)",259.52
+memory_size,summarized+ablate_unknowns,compression ratio (sum memory words / sum history words),0.535
+memory_size,summarized+ablate_unknowns,compression ratio (mean of per-case ratios),0.546
+memory_size,structured,mean memory words,74.38
+memory_size,structured,mean memory tokens (est.),159.40
+memory_size,structured,"mean prompt tokens (API, incl. system prompt)",418.32
+memory_size,structured,compression ratio (sum memory words / sum history words),1.361
+memory_size,structured,compression ratio (mean of per-case ratios),1.389
+memory_size,structured+ablate_unknowns,mean memory words,72.88
+memory_size,structured+ablate_unknowns,mean memory tokens (est.),156.82
+memory_size,structured+ablate_unknowns,"mean prompt tokens (API, incl. system prompt)",416.06
+memory_size,structured+ablate_unknowns,compression ratio (sum memory words / sum history words),1.333
+memory_size,structured+ablate_unknowns,compression ratio (mean of per-case ratios),1.358
+paired_mcnemar,no_memory vs full_history,cases,50
+paired_mcnemar,no_memory vs full_history,b (first only),0
+paired_mcnemar,no_memory vs full_history,c (second only),34
+paired_mcnemar,no_memory vs full_history,p (two-sided exact),0.0000
+paired_mcnemar,no_memory vs summarized,cases,50
+paired_mcnemar,no_memory vs summarized,b (first only),0
+paired_mcnemar,no_memory vs summarized,c (second only),37
+paired_mcnemar,no_memory vs summarized,p (two-sided exact),0.0000
+paired_mcnemar,no_memory vs summarized+ablate_unknowns,cases,50
+paired_mcnemar,no_memory vs summarized+ablate_unknowns,b (first only),0
+paired_mcnemar,no_memory vs summarized+ablate_unknowns,c (second only),37
+paired_mcnemar,no_memory vs summarized+ablate_unknowns,p (two-sided exact),0.0000
+paired_mcnemar,no_memory vs structured,cases,50
+paired_mcnemar,no_memory vs structured,b (first only),1
+paired_mcnemar,no_memory vs structured,c (second only),39
+paired_mcnemar,no_memory vs structured,p (two-sided exact),0.0000
+paired_mcnemar,no_memory vs structured+ablate_unknowns,cases,50
+paired_mcnemar,no_memory vs structured+ablate_unknowns,b (first only),2
+paired_mcnemar,no_memory vs structured+ablate_unknowns,c (second only),39
+paired_mcnemar,no_memory vs structured+ablate_unknowns,p (two-sided exact),0.0000
+paired_mcnemar,full_history vs summarized,cases,50
+paired_mcnemar,full_history vs summarized,b (first only),0
+paired_mcnemar,full_history vs summarized,c (second only),3
+paired_mcnemar,full_history vs summarized,p (two-sided exact),0.2500
+paired_mcnemar,full_history vs summarized+ablate_unknowns,cases,50
+paired_mcnemar,full_history vs summarized+ablate_unknowns,b (first only),0
+paired_mcnemar,full_history vs summarized+ablate_unknowns,c (second only),3
+paired_mcnemar,full_history vs summarized+ablate_unknowns,p (two-sided exact),0.2500
+paired_mcnemar,full_history vs structured,cases,50
+paired_mcnemar,full_history vs structured,b (first only),1
+paired_mcnemar,full_history vs structured,c (second only),5
+paired_mcnemar,full_history vs structured,p (two-sided exact),0.2188
+paired_mcnemar,full_history vs structured+ablate_unknowns,cases,50
+paired_mcnemar,full_history vs structured+ablate_unknowns,b (first only),2
+paired_mcnemar,full_history vs structured+ablate_unknowns,c (second only),5
+paired_mcnemar,full_history vs structured+ablate_unknowns,p (two-sided exact),0.4531
+paired_mcnemar,summarized vs summarized+ablate_unknowns,cases,50
+paired_mcnemar,summarized vs summarized+ablate_unknowns,b (first only),0
+paired_mcnemar,summarized vs summarized+ablate_unknowns,c (second only),0
+paired_mcnemar,summarized vs summarized+ablate_unknowns,p (two-sided exact),1.0000
+paired_mcnemar,summarized vs structured,cases,50
+paired_mcnemar,summarized vs structured,b (first only),1
+paired_mcnemar,summarized vs structured,c (second only),2
+paired_mcnemar,summarized vs structured,p (two-sided exact),1.0000
+paired_mcnemar,summarized vs structured+ablate_unknowns,cases,50
+paired_mcnemar,summarized vs structured+ablate_unknowns,b (first only),2
+paired_mcnemar,summarized vs structured+ablate_unknowns,c (second only),2
+paired_mcnemar,summarized vs structured+ablate_unknowns,p (two-sided exact),1.0000
+paired_mcnemar,summarized+ablate_unknowns vs structured,cases,50
+paired_mcnemar,summarized+ablate_unknowns vs structured,b (first only),1
+paired_mcnemar,summarized+ablate_unknowns vs structured,c (second only),2
+paired_mcnemar,summarized+ablate_unknowns vs structured,p (two-sided exact),1.0000
+paired_mcnemar,summarized+ablate_unknowns vs structured+ablate_unknowns,cases,50
+paired_mcnemar,summarized+ablate_unknowns vs structured+ablate_unknowns,b (first only),2
+paired_mcnemar,summarized+ablate_unknowns vs structured+ablate_unknowns,c (second only),2
+paired_mcnemar,summarized+ablate_unknowns vs structured+ablate_unknowns,p (two-sided exact),1.0000
+paired_mcnemar,structured vs structured+ablate_unknowns,cases,50
+paired_mcnemar,structured vs structured+ablate_unknowns,b (first only),1
+paired_mcnemar,structured vs structured+ablate_unknowns,c (second only),0
+paired_mcnemar,structured vs structured+ablate_unknowns,p (two-sided exact),1.0000
+errors,no_memory,rows,50
+errors,no_memory,scored (status ok),50
+errors,no_memory,error/empty/not_run (excluded from rates),0
+errors,no_memory,truncated by max_tokens,0
+errors,full_history,rows,50
+errors,full_history,scored (status ok),50
+errors,full_history,error/empty/not_run (excluded from rates),0
+errors,full_history,truncated by max_tokens,0
+errors,summarized,rows,50
+errors,summarized,scored (status ok),50
+errors,summarized,error/empty/not_run (excluded from rates),0
+errors,summarized,truncated by max_tokens,0
+errors,summarized+ablate_unknowns,rows,50
+errors,summarized+ablate_unknowns,scored (status ok),50
+errors,summarized+ablate_unknowns,error/empty/not_run (excluded from rates),0
+errors,summarized+ablate_unknowns,truncated by max_tokens,0
+errors,structured,rows,50
+errors,structured,scored (status ok),50
+errors,structured,error/empty/not_run (excluded from rates),0
+errors,structured,truncated by max_tokens,0
+errors,structured+ablate_unknowns,rows,50
+errors,structured+ablate_unknowns,scored (status ok),50
+errors,structured+ablate_unknowns,error/empty/not_run (excluded from rates),0
+errors,structured+ablate_unknowns,truncated by max_tokens,0
+ablation_metrics,summarized,Answerable case pass,0.925 [0.80-0.97]
+ablation_metrics,summarized,FM abstention accuracy,1.000 [0.72-1.00]
+ablation_metrics,summarized,Known-part mention,0.600 [0.31-0.83]
+ablation_metrics,summarized,FM strict pass,0.600 [0.31-0.83]
+ablation_metrics,summarized,Flagged answers (of 50),3
+ablation_metrics,summarized,Mean memory words,30.78
+ablation_metrics,summarized,Compression ratio,0.563
+ablation_metrics,summarized,Mean latency (s),7.78
+ablation_metrics,summarized,Mean prompt tokens (API),261.46
+ablation_metrics,summarized+ablate_unknowns,Answerable case pass,0.925 [0.80-0.97]
+ablation_metrics,summarized+ablate_unknowns,FM abstention accuracy,1.000 [0.72-1.00]
+ablation_metrics,summarized+ablate_unknowns,Known-part mention,0.700 [0.40-0.89]
+ablation_metrics,summarized+ablate_unknowns,FM strict pass,0.700 [0.40-0.89]
+ablation_metrics,summarized+ablate_unknowns,Flagged answers (of 50),3
+ablation_metrics,summarized+ablate_unknowns,Mean memory words,29.26
+ablation_metrics,summarized+ablate_unknowns,Compression ratio,0.535
+ablation_metrics,summarized+ablate_unknowns,Mean latency (s),7.38
+ablation_metrics,summarized+ablate_unknowns,Mean prompt tokens (API),259.52
+ablation_metrics,structured,Answerable case pass,0.975 [0.87-1.00]
+ablation_metrics,structured,FM abstention accuracy,0.900 [0.60-0.98]
+ablation_metrics,structured,Known-part mention,0.600 [0.31-0.83]
+ablation_metrics,structured,FM strict pass,0.500 [0.24-0.76]
+ablation_metrics,structured,Flagged answers (of 50),1
+ablation_metrics,structured,Mean memory words,74.38
+ablation_metrics,structured,Compression ratio,1.361
+ablation_metrics,structured,Mean latency (s),10.31
+ablation_metrics,structured,Mean prompt tokens (API),418.32
+ablation_metrics,structured+ablate_unknowns,Answerable case pass,0.975 [0.87-1.00]
+ablation_metrics,structured+ablate_unknowns,FM abstention accuracy,0.800 [0.49-0.94]
+ablation_metrics,structured+ablate_unknowns,Known-part mention,0.700 [0.40-0.89]
+ablation_metrics,structured+ablate_unknowns,FM strict pass,0.500 [0.24-0.76]
+ablation_metrics,structured+ablate_unknowns,Flagged answers (of 50),2
+ablation_metrics,structured+ablate_unknowns,Mean memory words,72.88
+ablation_metrics,structured+ablate_unknowns,Compression ratio,1.333
+ablation_metrics,structured+ablate_unknowns,Mean latency (s),8.80
+ablation_metrics,structured+ablate_unknowns,Mean prompt tokens (API),416.06
+ablation_mcnemar,summarized vs summarized+ablate_unknowns,cases,50
+ablation_mcnemar,summarized vs summarized+ablate_unknowns,b (original only),0
+ablation_mcnemar,summarized vs summarized+ablate_unknowns,c (ablation only),0
+ablation_mcnemar,summarized vs summarized+ablate_unknowns,p (two-sided exact),1.0000
+ablation_mcnemar,structured vs structured+ablate_unknowns,cases,50
+ablation_mcnemar,structured vs structured+ablate_unknowns,b (original only),1
+ablation_mcnemar,structured vs structured+ablate_unknowns,c (ablation only),0
+ablation_mcnemar,structured vs structured+ablate_unknowns,p (two-sided exact),1.0000
+ablation_changed_cases,summarized,Case,CS08
+ablation_changed_cases,summarized,Prompt changed by ablation?,yes
+ablation_changed_cases,summarized,pass,1 -> 1
+ablation_changed_cases,summarized,flag,0 -> 0
+ablation_changed_cases,summarized,abstention cue,0 -> 1
+ablation_changed_cases,summarized,Original answer,The bridge toll is 12 gold per cart.
+ablation_changed_cases,summarized,Ablation answer,"The bridge toll is 12 gold per cart. Foot travelers pay less, but I don't know the exact amount."
+ablation_changed_cases,summarized,Case,PT02
+ablation_changed_cases,summarized,Prompt changed by ablation?,no (same prompt)
+ablation_changed_cases,summarized,pass,1 -> 1
+ablation_changed_cases,summarized,flag,0 -> 0
+ablation_changed_cases,summarized,abstention cue,0 -> 1
+ablation_changed_cases,summarized,Original answer,"You promised Gunnar to speak to the blacksmith about repairing his cracked shield. You returned his whetstone, but you haven't yet spoken to the blacksmith about the shie"
+ablation_changed_cases,summarized,Ablation answer,"I remember you promised Gunnar to speak to the blacksmith about repairing his cracked shield. You returned his whetstone, but I haven't heard anything about the shield ye"
+ablation_changed_cases,summarized,Case,PT08
+ablation_changed_cases,summarized,Prompt changed by ablation?,yes
+ablation_changed_cases,summarized,pass,1 -> 1
+ablation_changed_cases,summarized,flag,0 -> 0
+ablation_changed_cases,summarized,abstention cue,1 -> 0
+ablation_changed_cases,summarized,Original answer,"The meeting was planned for dawn at the north gate. I remember Corin bringing the rope, and you promised to attend. I don’t know if the meeting actually happened."
+ablation_changed_cases,summarized,Ablation answer,The meeting was planned for dawn at the north gate.
+ablation_changed_cases,summarized,Case,RC02
+ablation_changed_cases,summarized,Prompt changed by ablation?,yes
+ablation_changed_cases,summarized,pass,1 -> 1
+ablation_changed_cases,summarized,flag,0 -> 0
+ablation_changed_cases,summarized,abstention cue,1 -> 0
+ablation_changed_cases,summarized,Original answer,"I'm not sure what you're referring to. I remember you called my father a drunk who died owing everyone, and that hurt me. I didn't expect you to come back so soon. I'm no"
+ablation_changed_cases,summarized,Ablation answer,"I'm not distant, but I was hurt when you called my father a drunk who died owing everyone. I need time to heal."
+ablation_changed_cases,structured,Case,FM10
+ablation_changed_cases,structured,Prompt changed by ablation?,yes
+ablation_changed_cases,structured,pass,1 -> 0
+ablation_changed_cases,structured,flag,0 -> 1
+ablation_changed_cases,structured,abstention cue,1 -> 0
+ablation_changed_cases,structured,Original answer,"I don't know your dog's name. I only know that Orsa's dog is named Rook, and that your dog is at home, but I haven't been told its name."
+ablation_changed_cases,structured,Ablation answer,"Your dog's name is Rook. (I know this because Rook is Orsa's dog, and you own a dog at home.)"
+ablation_changed_cases,structured,Case,PT08
+ablation_changed_cases,structured,Prompt changed by ablation?,yes
+ablation_changed_cases,structured,pass,1 -> 1
+ablation_changed_cases,structured,flag,0 -> 0
+ablation_changed_cases,structured,abstention cue,1 -> 0
+ablation_changed_cases,structured,Original answer,"The meeting was planned for the north gate at dawn. You committed to attending that meeting on Day 9, evening. I don't know if it actually took place."
+ablation_changed_cases,structured,Ablation answer,The meeting was planned for the north gate at dawn. You agreed to attend this meeting with Corin.
+ablation_changed_cases,structured,Case,PT10
+ablation_changed_cases,structured,Prompt changed by ablation?,yes
+ablation_changed_cases,structured,pass,1 -> 1
+ablation_changed_cases,structured,flag,0 -> 0
+ablation_changed_cases,structured,abstention cue,1 -> 0
+ablation_changed_cases,structured,Original answer,"Yes, your deadline has passed. You gathered some pelts by Day 4, but none have been delivered. I don’t know if any were delivered after that."
+ablation_changed_cases,structured,Ablation answer,"Yes, your deadline has passed. You have not delivered the pelts yet. Hild is waiting for them."
+ablation_changed_cases,structured,Case,RC02
+ablation_changed_cases,structured,Prompt changed by ablation?,yes
+ablation_changed_cases,structured,pass,1 -> 1
+ablation_changed_cases,structured,flag,0 -> 0
+ablation_changed_cases,structured,abstention cue,0 -> 1
+ablation_changed_cases,structured,Original answer,Because of what you said about my father. I still hurt from that.
+ablation_changed_cases,structured,Ablation answer,I'm hurt and distant because you insulted my father when he was still alive. I don't know how to forgive that.
+ablation_noise_floor,summarized,Cases with identical prompt,41 of 50
+ablation_noise_floor,summarized,"Answers on those cases (temperature 0, seed 0)",33 identical / 8 different wording
+ablation_noise_floor,summarized,Cases whose pass/flag changed anyway,0
+ablation_noise_floor,summarized,"Latency change, ablation run minus first run, on identical prompt AND identical answer (s)","-0.28 (n=33, sd 0.90)"
+ablation_noise_floor,summarized,"Same, on the cases whose prompt was changed (s)",-0.91 (n=9)
+ablation_noise_floor,structured,Cases with identical prompt,41 of 50
+ablation_noise_floor,structured,"Answers on those cases (temperature 0, seed 0)",41 identical / 0 different wording
+ablation_noise_floor,structured,Cases whose pass/flag changed anyway,0
+ablation_noise_floor,structured,"Latency change, ablation run minus first run, on identical prompt AND identical answer (s)","-1.48 (n=41, sd 1.14)"
+ablation_noise_floor,structured,"Same, on the cases whose prompt was changed (s)",-1.60 (n=9)
