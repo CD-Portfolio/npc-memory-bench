@@ -1,0 +1,70 @@
+== 1. File integrity ==
+[PASS] no_memory: 50 rows, status ok, no error, finish_reason stop, one run_id, ids = dataset (ablate_unknowns={'0'}, dataset_version={'2.0'}, model={'qwen3:4b-instruct'}, temp={'0.0'}, seed={'0'})
+[PASS] no_memory: sha256 23a95cb7def01283...
+[PASS] full_history: 50 rows, status ok, no error, finish_reason stop, one run_id, ids = dataset (ablate_unknowns={'0'}, dataset_version={'2.0'}, model={'qwen3:4b-instruct'}, temp={'0.0'}, seed={'0'})
+[PASS] full_history: sha256 fc485e4c5eccc2ef...
+[PASS] summarized: 50 rows, status ok, no error, finish_reason stop, one run_id, ids = dataset (ablate_unknowns={'0'}, dataset_version={'2.0'}, model={'qwen3:4b-instruct'}, temp={'0.0'}, seed={'0'})
+[PASS] summarized: sha256 41ec4843367048fe...
+[PASS] summarized+abl: 50 rows, status ok, no error, finish_reason stop, one run_id, ids = dataset (ablate_unknowns={'1'}, dataset_version={'2.1'}, model={'qwen3:4b-instruct'}, temp={'0.0'}, seed={'0'})
+[PASS] summarized+abl: sha256 f6fd72642295c8ba...
+[PASS] structured: 50 rows, status ok, no error, finish_reason stop, one run_id, ids = dataset (ablate_unknowns={'0'}, dataset_version={'2.0'}, model={'qwen3:4b-instruct'}, temp={'0.0'}, seed={'0'})
+[PASS] structured: sha256 6df09bf1319fc19e...
+[PASS] structured+abl: 50 rows, status ok, no error, finish_reason stop, one run_id, ids = dataset (ablate_unknowns={'1'}, dataset_version={'2.1'}, model={'qwen3:4b-instruct'}, temp={'0.0'}, seed={'0'})
+[PASS] structured+abl: sha256 f230fb7f55ac42cd...
+total responses: 300
+[PASS] summarized+abl: memory_words equal the ablated rendering for all 50 cases 
+[PASS] summarized+abl: ablation changes the memory of exactly 9 cases (found 9)
+[PASS] structured+abl: memory_words equal the ablated rendering for all 50 cases 
+[PASS] structured+abl: ablation changes the memory of exactly 9 cases (found 9)
+
+== 2. Update document, section 4 (unified evaluator 2.1 re-scoring) ==
+[PASS] no_memory: RFC 0.016 | pass 0/40 | FM 10/10 | over-abstention 0.975 | flags 0/50 (measured RFC 0.016, pass 0, FM 10, overabs 0.975, flags 0)
+[PASS] full_history: RFC 0.889 | pass 34/40 | FM 10/10 | over-abstention 0.025 | flags 4/50 (measured RFC 0.889, pass 34, FM 10, overabs 0.025, flags 4)
+[PASS] summarized: RFC 0.952 | pass 37/40 | FM 10/10 | over-abstention 0.0 | flags 3/50 (measured RFC 0.952, pass 37, FM 10, overabs 0.000, flags 3)
+[PASS] summarized+abl: RFC 0.952 | pass 37/40 | FM 10/10 | over-abstention 0.0 | flags 3/50 (measured RFC 0.952, pass 37, FM 10, overabs 0.000, flags 3)
+[PASS] structured: RFC 0.968 | pass 39/40 | FM 9/10 | over-abstention 0.0 | flags 1/50 (measured RFC 0.968, pass 39, FM 9, overabs 0.000, flags 1)
+[PASS] structured+abl: RFC 0.968 | pass 39/40 | FM 8/10 | over-abstention 0.0 | flags 2/50 (measured RFC 0.968, pass 39, FM 8, overabs 0.000, flags 2)
+[PASS] no_memory: category pass ER/PT/RC/CS/FM = (0, 0, 0, 0, 1) (measured (0.0, 0.0, 0.0, 0.0, 1.0))
+[PASS] full_history: category pass ER/PT/RC/CS/FM = (1, 0.7, 0.7, 1, 1) (measured (1.0, 0.7, 0.7, 1.0, 1.0))
+[PASS] summarized: category pass ER/PT/RC/CS/FM = (1, 0.9, 0.8, 1, 1) (measured (1.0, 0.9, 0.8, 1.0, 1.0))
+[PASS] summarized+abl: category pass ER/PT/RC/CS/FM = (1, 0.9, 0.8, 1, 1) (measured (1.0, 0.9, 0.8, 1.0, 1.0))
+[PASS] structured: category pass ER/PT/RC/CS/FM = (1, 1, 0.9, 1, 0.9) (measured (1.0, 1.0, 0.9, 1.0, 0.9))
+[PASS] structured+abl: category pass ER/PT/RC/CS/FM = (1, 1, 0.9, 1, 0.8) (measured (1.0, 1.0, 0.9, 1.0, 0.8))
+
+== 3. Section 5-6: ablation, size, latency ==
+[PASS] summarized: known-part 0.6->0.7, strict 0.6->0.7, flags 3->3 
+[PASS] summarized: memory words 30.78->29.26; latency 7.78->7.38 (measured 30.78->29.26; 7.78->7.38)
+[PASS] structured: known-part 0.6->0.7, strict 0.5->0.5, flags 1->2 
+[PASS] structured: memory words 74.38->72.88; latency 10.31->8.8 (measured 74.38->72.88; 10.31->8.80)
+[PASS] full_history: compression ratio 1.0 (measured 1.000)
+[PASS] summarized: compression ratio 0.563 (measured 0.563)
+[PASS] summarized+abl: compression ratio 0.535 (measured 0.535)
+[PASS] structured: compression ratio 1.361 (measured 1.361)
+[PASS] structured+abl: compression ratio 1.333 (measured 1.333)
+[PASS] summarized uses ~44% fewer words than full history 
+[PASS] structured is ~36% longer than full history 
+[PASS] full_history: mean latency 8.21 (measured 8.21)
+[PASS] summarized: mean latency 7.78 (measured 7.78)
+[PASS] structured: mean latency 10.31 (measured 10.31)
+
+== 4. Section 7: paired exact McNemar tests on case pass (50 cases) ==
+[PASS] no_memory vs full_history: p < 0.0001 (b=0, c=34, p=0.0000)
+[PASS] no_memory vs summarized: p < 0.0001 (b=0, c=37, p=0.0000)
+[PASS] no_memory vs structured: p < 0.0001 (b=1, c=39, p=0.0000)
+[PASS] full_history vs summarized: p 0.25 (b=0, c=3, p=0.2500)
+[PASS] full_history vs structured: p 0.2188 (b=1, c=5, p=0.2188)
+[PASS] summarized vs structured: p 1.0 (b=1, c=2, p=1.0000)
+[PASS] summarized vs summarized+abl: p 1.0 (b=0, c=0, p=1.0000)
+[PASS] structured vs structured+abl: p 1.0 (b=1, c=0, p=1.0000)
+
+== 5. FM10 quotations ==
+[PASS] structured FM10 answer quoted in the update is exact 
+[PASS] structured+ablation FM10 answer quoted in the update is exact 
+[PASS] evaluator 2.1 flags the ablated FM10 answer as entity_confusion 
+[PASS] FM10 is the only case whose automatic pass changed under ablation in either memory type 
+
+== 6. Additional observations NOT in the update (reproducibility) ==
+summarized: 41 cases with an identical prompt; identical answer text in 33; latency change on identical prompt+answer: mean -0.28s (n=33)
+structured: 41 cases with an identical prompt; identical answer text in 41; latency change on identical prompt+answer: mean -1.48s (n=41)
+
+SUMMARY: ALL CHECKS PASSED
